@@ -344,3 +344,8 @@ body:has(input:focus, textarea:focus, select:focus) .mobile-contact-bar { displa
 .bounce-letters span { display: inline-block; animation: letter-hop 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * 0.12s); }
 @keyframes letter-hop { 0%, 60%, 100% { transform: translateY(0) rotate(0); } 20% { transform: translateY(-14px) rotate(-4deg); } 35% { transform: translateY(0) rotate(2deg); } 45% { transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .bounce-letters span { animation: none !important; } }
+
+/* vi khuẩn xấu bị khiên đẩy lùi */
+@keyframes germ-bounce { 0%, 100% { transform: translateX(0) rotate(0deg); } 45% { transform: translateX(-10px) rotate(-8deg); } 55% { transform: translateX(6px) rotate(6deg); } }
+.germ-bounce { animation: germ-bounce 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) { .germ-bounce { animation: none !important; } }

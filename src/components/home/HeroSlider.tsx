@@ -4,7 +4,8 @@ import Link from "next/link";
 import { m } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRightIcon, ChevronIcon } from "@/components/Icons";
-import { Curve, SkyScene } from "@/components/ui/Scenery";
+import { Curve } from "@/components/ui/Scenery";
+import { MilkBackground } from "@/components/ui/MilkBackground";
 import { Slogan } from "@/components/ui/Slogan";
 import { HeroVisual } from "./HeroVisual";
 import { OllaaShowcase } from "./OllaaShowcase";
@@ -93,7 +94,8 @@ export function HeroSlider({ cytImage, cytAlt }: { cytImage: string; cytAlt: str
       }}
     >
       <h1 className="sr-only">PG Food – Sữa chua uống lợi khuẩn Ollaa và Chun Yi Tian</h1>
-      <SkyScene className="absolute inset-0 -z-20 h-full w-full" />
+      <div aria-hidden className="absolute inset-0 -z-20 bg-gradient-to-b from-[#cfe8fb] via-[#e9f5fe] to-white" />
+      <MilkBackground />
       {/* lớp trắng mờ giúp chữ dễ đọc */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_25%_45%,rgba(255,255,255,.88),rgba(255,255,255,.55)_40%,rgba(255,255,255,0)_70%)] max-md:bg-[linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.55)_60%,rgba(255,255,255,0))]" />
 

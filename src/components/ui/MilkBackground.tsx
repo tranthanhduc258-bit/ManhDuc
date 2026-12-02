@@ -2,7 +2,7 @@
 
 import { m, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { useEffect } from "react";
-import { ProbioticBuddy, RoundBuddy, VIEWBOX } from "./Mascots";
+import { BadGerm, GuardScene, ProbioticBuddy, RoundBuddy, VIEWBOX } from "./Mascots";
 
 /**
  * Hình nền minh họa sữa & lợi khuẩn – SVG tự vẽ.
@@ -14,7 +14,7 @@ import { ProbioticBuddy, RoundBuddy, VIEWBOX } from "./Mascots";
  */
 
 type Item = {
-  kind: "round" | "knight";
+  kind: "round" | "knight" | "guard" | "germ";
   tone: "green" | "gold" | "mint";
   face?: "happy" | "open";
   wave?: "left" | "right" | "both";
@@ -36,24 +36,20 @@ type Item = {
 };
 
 const heroItems: Item[] = [
-  { kind: "round", tone: "green", face: "happy", wave: "left", left: "2%", top: "10%", topm: "2%", w: 70, wm: 46, rot: -8, op: 0.24, dur: 7, delay: 0, mobile: true },
-  { kind: "round", tone: "gold", face: "open", wave: "right", left: "41%", top: "5%", w: 50, rot: 6, op: 0.22, dur: 8, delay: -2 },
-  { kind: "knight", tone: "green", flip: true, right: "3%", top: "9%", topm: "0.5%", w: 84, wm: 58, op: 0.25, dur: 9, delay: -4, mobile: true },
-  { kind: "round", tone: "mint", face: "open", wave: "both", left: "46%", top: "74%", topm: "57%", w: 76, wm: 48, rot: 4, op: 0.24, dur: 7.5, delay: -1, mobile: true },
-  { kind: "knight", tone: "gold", left: "3%", top: "64%", w: 78, op: 0.24, dur: 8.5, delay: -3 },
-  { kind: "round", tone: "gold", face: "happy", wave: "left", right: "5%", top: "66%", topm: "57%", w: 62, wm: 44, rot: -6, op: 0.24, dur: 6.5, delay: -5, mobile: true },
-  { kind: "round", tone: "green", face: "open", wave: "right", left: "27%", top: "86%", w: 44, rot: 10, op: 0.2, dur: 7, delay: -2.5 },
-  { kind: "round", tone: "mint", face: "happy", wave: "both", left: "62%", top: "3%", w: 42, op: 0.2, dur: 6, delay: -3.5 },
-  { kind: "round", tone: "green", face: "happy", wave: "right", right: "16%", top: "86%", w: 48, rot: -8, op: 0.2, dur: 8, delay: -6 },
-  { kind: "round", tone: "gold", face: "open", wave: "left", left: "20%", top: "44%", w: 36, op: 0.16, dur: 7, delay: -1.5 },
+  { kind: "guard", tone: "green", left: "2%", top: "8%", topm: "1%", w: 150, wm: 96, op: 0.28, dur: 9, delay: 0, mobile: true },
+  { kind: "knight", tone: "gold", flip: true, right: "3%", top: "6%", topm: "1%", w: 84, wm: 56, op: 0.28, dur: 8, delay: -3, mobile: true },
+  { kind: "guard", tone: "gold", left: "38%", top: "78%", w: 140, op: 0.26, dur: 8.5, delay: -2 },
+  { kind: "germ", tone: "green", right: "22%", top: "4%", w: 40, rot: 12, op: 0.24, dur: 6, delay: -4 },
+  { kind: "guard", tone: "green", flip: true, right: "2%", top: "72%", topm: "60%", w: 150, wm: 92, op: 0.26, dur: 9.5, delay: -5, mobile: true },
+  { kind: "knight", tone: "green", left: "4%", top: "60%", w: 70, op: 0.24, dur: 7.5, delay: -1.5 },
+  { kind: "germ", tone: "green", left: "48%", top: "10%", w: 34, rot: -10, op: 0.2, dur: 6.5, delay: -2.5 },
 ];
 
 const pageItems: Item[] = [
-  { kind: "knight", tone: "green", right: "4%", top: "8%", w: 96, wm: 62, op: 0.25, dur: 9, delay: 0, mobile: true },
-  { kind: "round", tone: "gold", face: "happy", wave: "right", right: "20%", top: "52%", w: 62, op: 0.23, dur: 7, delay: -2 },
-  { kind: "round", tone: "green", face: "open", wave: "left", right: "30%", top: "10%", w: 46, wm: 38, op: 0.22, dur: 6.5, delay: -4, mobile: true },
-  { kind: "round", tone: "mint", face: "happy", wave: "both", left: "46%", top: "62%", w: 50, op: 0.2, dur: 8, delay: -1 },
-  { kind: "round", tone: "gold", face: "open", wave: "left", right: "2%", top: "66%", w: 44, op: 0.22, dur: 7.5, delay: -3 },
+  { kind: "guard", tone: "green", right: "6%", top: "14%", w: 170, wm: 110, op: 0.28, dur: 9, delay: 0, mobile: true },
+  { kind: "knight", tone: "gold", flip: true, right: "28%", top: "56%", w: 70, op: 0.26, dur: 8, delay: -3 },
+  { kind: "germ", tone: "green", right: "34%", top: "12%", w: 36, rot: 10, op: 0.22, dur: 6, delay: -2 },
+  { kind: "knight", tone: "green", left: "3%", top: "60%", w: 60, op: 0.22, dur: 7.5, delay: -4 },
 ];
 
 /** Giọt sữa rơi chậm */
@@ -65,7 +61,7 @@ const drops = [
 ];
 
 function MascotItem({ it }: { it: Item }) {
-  const isKnight = it.kind === "knight";
+  const vb = it.kind === "knight" ? VIEWBOX.knight : it.kind === "guard" ? VIEWBOX.guard : it.kind === "germ" ? VIEWBOX.germ : VIEWBOX.round;
   const style: React.CSSProperties = {
     ["--t" as string]: it.top,
     ["--tm" as string]: it.topm ?? it.top,
@@ -79,8 +75,16 @@ function MascotItem({ it }: { it: Item }) {
   return (
     <span className={`bg-mascot absolute ${it.mobile ? "" : "max-md:hidden"}`} style={style}>
       <span className="bob block" style={{ animationDuration: `${it.dur}s`, animationDelay: `${it.delay}s` }}>
-        <svg viewBox={isKnight ? VIEWBOX.knight : VIEWBOX.round} className="block h-auto w-full" style={{ transform: `rotate(${it.rot ?? 0}deg)` }} aria-hidden>
-          {isKnight ? <ProbioticBuddy tone={it.tone === "mint" ? "green" : it.tone} flip={it.flip} /> : <RoundBuddy tone={it.tone} face={it.face} wave={it.wave} />}
+        <svg viewBox={vb} className="block h-auto w-full" style={{ transform: `rotate(${it.rot ?? 0}deg)` }} aria-hidden>
+          {it.kind === "knight" ? (
+            <ProbioticBuddy tone={it.tone === "mint" ? "green" : it.tone} flip={it.flip} />
+          ) : it.kind === "guard" ? (
+            <GuardScene tone={it.tone === "mint" ? "green" : it.tone} flip={it.flip} />
+          ) : it.kind === "germ" ? (
+            <BadGerm />
+          ) : (
+            <RoundBuddy tone={it.tone} face={it.face} wave={it.wave} />
+          )}
         </svg>
       </span>
     </span>

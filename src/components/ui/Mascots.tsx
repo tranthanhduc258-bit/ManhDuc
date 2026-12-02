@@ -152,8 +152,51 @@ export function RoundBuddy({ tone = "green", face = "open", wave = "left" }: { t
   );
 }
 
+/** Vi khuẩn xấu: gai góc, lông mày cau có (bị khiên chặn) */
+export function BadGerm() {
+  const spikes = Array.from({ length: 10 }, (_, i) => (i * 360) / 10);
+  return (
+    <g>
+      {spikes.map((a) => (
+        <g key={a} transform={`rotate(${a})`}>
+          <line x1="0" y1="-22" x2="0" y2="-31" stroke="#6E5A9E" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="0" cy="-32" r="3.2" fill="#8E77C4" />
+        </g>
+      ))}
+      <circle r="23" fill="#9C86CF" stroke="#6E5A9E" strokeWidth="3" />
+      <circle cx="-9" cy="11" r="3" fill="#7E68B5" />
+      <circle cx="10" cy="-12" r="2.4" fill="#7E68B5" />
+      {/* lông mày cau + mắt */}
+      <path d="M-13 -9 l9 4" stroke="#3B2E63" strokeWidth="3" strokeLinecap="round" />
+      <path d="M13 -9 l-9 4" stroke="#3B2E63" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="-7" cy="0" r="3" fill="#3B2E63" />
+      <circle cx="7" cy="0" r="3" fill="#3B2E63" />
+      {/* miệng mếu */}
+      <path d="M-7 12 q 7 -6 14 0" stroke="#3B2E63" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+      {/* vạch "bật lại" */}
+      <path d="M-36 -6 h-10 M-34 6 h-8" stroke="#6E5A9E" strokeWidth="2.5" strokeLinecap="round" opacity="0.7" />
+    </g>
+  );
+}
+
+/** Cảnh nhỏ: lợi khuẩn cầm khiên chặn vi khuẩn xấu */
+export function GuardScene({ tone = "green", flip = false }: { tone?: Tone; flip?: boolean }) {
+  return (
+    <g transform={flip ? "scale(-1 1)" : undefined}>
+      <ProbioticBuddy tone={tone} outerFlip={flip} />
+      <g transform="translate(140 -2)">
+        <g className="germ-bounce">
+          <BadGerm />
+        </g>
+      </g>
+    </g>
+  );
+}
+
 /** Khung viewBox dùng khi vẽ từng nhân vật thành 1 SVG riêng */
 export const VIEWBOX = {
   knight: "-75 -102 162 158",
   round: "-40 -44 80 84",
+  guard: "-75 -102 256 158",
+  germ: "-40 -40 80 80",
 } as const;

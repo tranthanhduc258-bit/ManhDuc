@@ -1,14 +1,14 @@
 import Link from "next/link";
-import { SkyScene } from "@/components/ui/Scenery";
+import { MilkBackground } from "@/components/ui/MilkBackground";
 import { about } from "@/data/about";
 
-/** "Về PG Food" trên nền trang trại bò sữa */
+/** "Về PG Food" trên nền trời nhạt có hiệp sĩ lợi khuẩn */
 export function AboutFarm() {
   return (
     <section className="relative isolate overflow-hidden py-16 md:py-24">
-      <SkyScene className="absolute inset-0 -z-20 h-full w-full" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-white via-white/80 to-white/10" />
-      <div className="mx-auto max-w-3xl px-4 pb-24 text-center md:pb-32">
+      <div aria-hidden className="absolute inset-0 -z-20 bg-gradient-to-b from-white via-[#eef7fe] to-white" />
+      <MilkBackground variant="page" />
+      <div className="mx-auto max-w-3xl px-4 text-center">
         <p className="eyebrow">Về chúng tôi</p>
         <h2 className="section-title title-grad mt-1 text-2xl md:text-4xl">Thương hiệu PG Food</h2>
         <p className="mt-4 text-base font-semibold leading-relaxed text-ink/80 md:text-lg">{about.intro}</p>

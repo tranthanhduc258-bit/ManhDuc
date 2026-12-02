@@ -1,14 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MailIcon, PhoneIcon, PinIcon, ShieldIcon } from "@/components/Icons";
-import { SkyScene } from "@/components/ui/Scenery";
 import { Slogan } from "@/components/ui/Slogan";
 import { policies } from "@/data/policies";
 import { site } from "@/data/site";
 import { t } from "@/i18n";
 import { navItems } from "./nav";
 
-/** Chân trang kiểu nông trại: 4 cột liên hệ, logo khung tròn, đồng cỏ bò sữa, dải thông tin công ty */
+/** Chân trang: 4 cột liên hệ, logo khung tròn, nền trời nhạt, dải thông tin công ty */
 export function Footer() {
   const cols = [
     { Icon: PinIcon, title: "Địa chỉ", body: site.address },
@@ -18,8 +17,7 @@ export function Footer() {
   ];
   return (
     <footer className="relative mt-10 isolate overflow-hidden">
-      <SkyScene className="absolute inset-0 -z-20 h-full w-full" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-white via-white/70 to-transparent" />
+      <div aria-hidden className="absolute inset-0 -z-20 bg-gradient-to-b from-white via-[#e6f3fd] to-[#cfe8fb]" />
       <div className="mx-auto max-w-6xl px-4 pt-14">
         <ul className="grid grid-cols-2 gap-6 text-center md:grid-cols-4">
           {cols.map(({ Icon, title, body, href }) => (
@@ -43,7 +41,7 @@ export function Footer() {
           <Slogan className="mt-3 text-2xl" />
         </div>
       </div>
-      <div className="h-40 md:h-56" />
+      <div className="h-12 md:h-16" />
       <div className="bg-pg-blue/90 text-white/85 backdrop-blur-sm">
         <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 text-sm md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
