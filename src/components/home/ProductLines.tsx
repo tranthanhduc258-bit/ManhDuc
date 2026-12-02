@@ -14,6 +14,9 @@ import type { Product } from "@/data/products";
 const blob = {
   pink: "from-[#ffd3e2] via-[#ffe6ef] to-[#fff5f9]",
   red: "from-[#ffe1c7] via-[#fff0e3] to-[#fffaf4]",
+  green: "from-[#d4f0d2] via-[#e9f8e7] to-[#f6fcf5]",
+  purple: "from-[#e2d9fb] via-[#efe9fd] to-[#f8f5ff]",
+  yellow: "from-[#ffeeb0] via-[#fff6d6] to-[#fffcef]",
 } as const;
 
 /**
@@ -42,7 +45,7 @@ export function ProductLines({ products }: { products: Product[] }) {
         <div className="text-center">
           <p className="eyebrow">Sản phẩm PG Food</p>
           <h2 className="section-title title-grad mt-1 text-2xl md:text-4xl">Sữa chua uống lợi khuẩn</h2>
-          <p className="mx-auto mt-3 max-w-xl font-semibold text-ink/70">Bấm vào sản phẩm để xem lớn hơn. Chai nhỏ để thử, khay cho gia đình, thùng cho cửa hàng.</p>
+          <p className="mx-auto mt-3 max-w-xl font-semibold text-ink/70">Ollaa 4 hương vị và Chun Yi Tian – bấm vào sản phẩm để xem lớn hơn. Mỗi loại có lốc 4, khay 20 và thùng 80 chai.</p>
         </div>
         <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {products.map((p, i) => (

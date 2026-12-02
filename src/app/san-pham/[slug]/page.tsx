@@ -65,7 +65,7 @@ export default async function ProductDetail({ params }: Props) {
                 </li>
               ))}
             </ul>
-            <div className="mt-6"><OrderButton slug={p.slug} /></div>
+            <div className="mt-6"><OrderButton slug={p.slug} packs={p.packs} /></div>
             <p className="mt-3 text-sm text-ink/70">Không cần thanh toán trước – nhân viên PG Food sẽ gọi xác nhận đơn.</p>
           </div>
         </div>

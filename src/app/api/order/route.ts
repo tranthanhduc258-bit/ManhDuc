@@ -28,12 +28,15 @@ export async function POST(req: Request) {
   // Tên & giá luôn lấy từ dữ liệu trên máy chủ
   const rawItems = Array.isArray(body.items) ? body.items.slice(0, 50) : [];
   const items: OrderItem[] = [];
-  for (const it of rawItems as { slug?: unknown; qty?: unknown }[]) {
+  for (const it of rawItems as { slug?: unknown; qty?: unknown; pack?: unknown }[]) {
     const p = getProduct(String(it?.slug ?? ""));
     const qty = Math.floor(Number(it?.qty));
     if (!p || p.status !== "available" || !Number.isFinite(qty) || qty < 1 || qty > 999) continue;
-    if (items.some((x) => x.slug === p.slug)) continue;
-    items.push({ slug: p.slug, name: p.name, size: p.size, qty, unitPrice: p.retailPrice, lineTotal: p.retailPrice * qty });
+    // Sản phẩm có nhiều quy cách → ghi rõ quy cách khách chọn
+    const pack = p.packs ? p.packs[Math.min(Math.max(0, Math.floor(Number(it?.pack) || 0)), p.packs.length - 1)] : null;
+    const name = pack ? `${p.name} – ${pack.label}` : p.name;
+    if (items.some((x) => x.name === name)) continue;
+    items.push({ slug: p.slug, name, size: pack ? pack.size : p.size, qty, unitPrice: p.retailPrice, lineTotal: p.retailPrice * qty });
   }
   if (!items.length) return fail(400, "Vui lòng chọn ít nhất 1 sản phẩm", { products: "required" });
 

@@ -23,12 +23,19 @@ export function OrderForm() {
   const [hint, setHint] = useState("");
   const [toast, setToast] = useState("");
 
-  // ?sp=slug&sl=2 → chọn sẵn sản phẩm từ trang sản phẩm
+  // ?sp=slug&sl=2&qc=1 → chọn sẵn sản phẩm (số lượng, quy cách) từ trang sản phẩm
   const [picked, setPicked] = useState<Record<string, number>>(() => {
     const sp = params.get("sp");
     const sl = Math.max(1, Math.min(999, parseInt(params.get("sl") || "1") || 1));
     return sp && available.some((p) => p.slug === sp) ? { [sp]: sl } : {};
   });
+  /** quy cách đang chọn (vị trí trong product.packs) theo từng sản phẩm */
+  const [packOf, setPackOf] = useState<Record<string, number>>(() => {
+    const sp = params.get("sp");
+    const qc = parseInt(params.get("qc") || "0") || 0;
+    return sp ? { [sp]: qc } : {};
+  });
+  const packIdx = (p: (typeof available)[number]) => Math.min(packOf[p.slug] ?? 0, (p.packs?.length ?? 1) - 1);
 
   const toggle = (slug: string) => {
     if (errors.products) setErrors(({ products: _removed, ...rest }) => rest);
@@ -41,8 +48,8 @@ export function OrderForm() {
   };
 
   const items = available.filter((p) => picked[p.slug]).map((p) => ({ product: p, qty: picked[p.slug] }));
-  // Số chai mỗi quy cách lấy từ "4 chai x 108ml" → 4
-  const bottles = items.reduce((s, i) => s + (parseInt(i.product.size) || 0) * i.qty, 0);
+  // Số chai: theo quy cách đang chọn, hoặc lấy từ "4 chai x 108ml" → 4
+  const bottles = items.reduce((s, i) => s + (i.product.packs ? i.product.packs[packIdx(i.product)].bottles : parseInt(i.product.size) || 0) * i.qty, 0);
   const allPriced = items.length > 0 && items.every((i) => i.product.retailPrice > 0);
   const estimate = items.reduce((s, i) => s + i.product.retailPrice * i.qty, 0);
 
@@ -61,7 +68,7 @@ export function OrderForm() {
       setToast(msg);
       return;
     }
-    const code = await submit({ ...data, items: items.map((i) => ({ slug: i.product.slug, qty: i.qty })) });
+    const code = await submit({ ...data, items: items.map((i) => ({ slug: i.product.slug, qty: i.qty, pack: i.product.packs ? packIdx(i.product) : undefined })) });
     if (code) router.push(`/mua-hang/thanh-cong?ma=${encodeURIComponent(code)}`);
   }
 
@@ -135,7 +142,23 @@ export function OrderForm() {
                       transition={{ duration: 0.25, ease: [0.2, 0.7, 0.2, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="mt-3 flex items-center justify-end gap-3 border-t border-pg-red/15 pt-3">
+                      {p.packs && (
+                        <div className="mt-3 flex flex-wrap gap-2 border-t border-pg-red/15 pt-3" role="radiogroup" aria-label={`Quy cách ${p.name}`}>
+                          {p.packs.map((pk, k) => (
+                            <button
+                              key={pk.label}
+                              type="button"
+                              role="radio"
+                              aria-checked={packIdx(p) === k}
+                              onClick={() => setPackOf((prev) => ({ ...prev, [p.slug]: k }))}
+                              className={`min-h-10 rounded-full px-3.5 text-sm font-bold transition ${packIdx(p) === k ? "bg-pg-red text-white shadow" : "bg-cream text-pg-blue hover:bg-pg-blue/10"}`}
+                            >
+                              {pk.label}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                      <div className={`mt-3 flex items-center justify-end gap-3 ${p.packs ? "" : "border-t border-pg-red/15 pt-3"}`}>
                         <span className="text-sm font-semibold text-pg-blue">{t.common.quantity}</span>
                         <QtyInput value={picked[p.slug]} onChange={(n) => setPicked((prev) => ({ ...prev, [p.slug]: n }))} label={`Số lượng ${p.size}`} />
                       </div>

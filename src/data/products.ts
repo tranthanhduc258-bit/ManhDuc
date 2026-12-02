@@ -16,9 +16,11 @@ export type Product = {
   status: "available" | "coming-soon";
   featured?: boolean;
   /** Màu chủ đạo của dòng sản phẩm trên web: "pink" (Ollaa) | "red" (Chun Yi Tian) */
-  theme?: "pink" | "red";
+  theme?: "pink" | "red" | "green" | "purple" | "yellow";
   /** Nhãn nổi bật trên thẻ, ví dụ "Mới" */
   badge?: string;
+  /** Các quy cách bán của cùng một sản phẩm (khách chọn khi đặt mua). Bỏ trống → dùng `size`. */
+  packs?: { label: string; size: string; bottles: number }[];
   /** Các tab ở trang chi tiết. Bỏ trống thì dùng nội dung chung bên dưới. */
   description?: string;
   ingredients?: string;
@@ -38,65 +40,46 @@ export const defaultProductInfo = {
     "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp. Ngon hơn khi uống lạnh. Lắc nhẹ trước khi dùng. Sau khi mở nắp nên dùng hết ngay. Xem hạn sử dụng in trên bao bì.",
 };
 
-export const products: Product[] = [
-  {
-    slug: "ollaa-loc-4",
-    name: "Sữa chua uống lợi khuẩn Ollaa hương dâu – Lốc 4 chai",
+/** ===== OLLAA – 4 hương vị, mỗi vị bán theo lốc 4 / khay 20 / thùng 80 chai 108ml ===== */
+const ollaaPacks = [
+  { label: "Lốc 4 chai", size: "4 chai x 108ml", bottles: 4 },
+  { label: "Khay 20 chai", size: "20 chai x 108ml", bottles: 20 },
+  { label: "Thùng 80 chai", size: "80 chai x 108ml", bottles: 80 },
+];
+// Dịch từ nhãn gốc tiếng Anh (giống nhau cho 4 vị). TODO: đối chiếu với nhãn phụ tiếng Việt / hồ sơ công bố.
+const ollaaIngredients =
+  "Nước tinh khiết, siro bắp giàu fructose, sữa bột gầy (≥2,2%), đường trắng, sữa bột nguyên kem (≥0,2%), glucose, pectin, natri carboxymethyl cellulose, axit lactic, axit citric, sucralose, acesulfame kali, kali sorbat, màu tartrazine, màu sunset yellow, màu caramel, lợi khuẩn (Lactobacillus delbrueckii subsp. bulgaricus, Streptococcus salivarius subsp. thermophilus, Bifidobacterium animalis subsp. lactis), hương liệu thực phẩm. Dị ứng: có sữa và sản phẩm từ sữa (chứa lactose). Đạm ≥0,7 g/100 g. Giá trị dinh dưỡng trong 100 ml: năng lượng 48,8 kcal · đạm 0,7 g · chất béo 0,18 g (bão hòa 0,11 g) · carbohydrate 6,8 g (tổng đường 5,0 g) · natri 38 mg.";
+const ollaaStorage =
+  "Bảo quản ở nhiệt độ phòng, tránh ánh nắng trực tiếp; sau khi mở nắp nên để lạnh và dùng sớm. Ngon hơn khi uống lạnh. Hạn sử dụng 9 tháng – ngày sản xuất và hạn dùng in trên thân chai hoặc nắp. Có thể có ít cặn lắng tự nhiên, lắc đều trước khi uống. Không dùng nếu chai phồng, sữa tách lớp hoặc vón cục; liên hệ nhà phân phối để được đổi.";
+
+function ollaa(slug: string, file: string, flavor: string, taste: string, theme: Product["theme"]): Product {
+  return {
+    slug,
+    name: `Sữa chua uống lợi khuẩn Ollaa ${flavor}`,
     category: "sua-chua-uong",
-    size: "4 chai x 108ml",
+    size: "Lốc 4 / Khay 20 / Thùng 80 chai x 108ml",
+    packs: ollaaPacks,
     retailPrice: 0, // TODO: giá bán lẻ
-    images: ["/products/ollaa-dau.jpg", "/products/ollaa-nhan.jpg"],
-    highlights: ["72 giờ lên men", "Hương dâu", "Bổ sung lợi khuẩn"],
+    images: [`/products/ollaa-${file}.jpg`, `/products/ollaa-${file}-nhan.jpg`],
+    highlights: ["72 giờ lên men", flavor.charAt(0).toUpperCase() + flavor.slice(1), "Bổ sung lợi khuẩn"],
     status: "available",
     featured: true,
-    theme: "pink",
-    badge: "Mới",
-    description:
-      "Ollaa – “Milk everyday, little happy big love”: mỗi ngày một niềm vui nhỏ, một tình yêu lớn. Sữa chua uống lợi khuẩn hương dâu lên men 72 giờ, vị chua ngọt dịu, màu hồng xinh xắn trong chai 108ml nhỏ gọn – món quà vặt yêu thích của bé và cả nhà. Sản phẩm của PG Food, sản xuất tại Trung Sơn, Quảng Đông (Trung Quốc). Hình ảnh trên web chỉ mang tính minh họa.",
-    // Dịch từ nhãn gốc tiếng Anh. TODO: đối chiếu với nhãn phụ tiếng Việt / hồ sơ công bố.
-    ingredients:
-      "Nước tinh khiết, siro bắp giàu fructose, sữa bột gầy (≥2,2%), đường trắng, sữa bột nguyên kem (≥0,2%), glucose, pectin, natri carboxymethyl cellulose, axit lactic, axit citric, sucralose, acesulfame kali, kali sorbat, màu tartrazine, màu sunset yellow, màu caramel, lợi khuẩn (Lactobacillus delbrueckii subsp. bulgaricus, Streptococcus salivarius subsp. thermophilus, Bifidobacterium animalis subsp. lactis), hương liệu thực phẩm. Dị ứng: có sữa và sản phẩm từ sữa (chứa lactose). Đạm ≥0,7 g/100 g. Giá trị dinh dưỡng trong 100 ml: năng lượng 48,8 kcal · đạm 0,7 g · chất béo 0,18 g (bão hòa 0,11 g) · carbohydrate 6,8 g (tổng đường 5,0 g) · natri 38 mg.",
-    storage:
-      "Bảo quản ở nhiệt độ phòng, tránh ánh nắng trực tiếp; sau khi mở nắp nên để lạnh và dùng sớm. Ngon hơn khi uống lạnh. Hạn sử dụng 9 tháng – ngày sản xuất và hạn dùng in trên thân chai hoặc nắp. Có thể có ít cặn lắng tự nhiên, lắc đều trước khi uống. Không dùng nếu chai phồng, sữa tách lớp hoặc vón cục; liên hệ nhà phân phối để được đổi.",
-  },
-  {
-    slug: "ollaa-khay-20",
-    name: "Sữa chua uống lợi khuẩn Ollaa hương dâu – Khay 20 chai",
-    category: "sua-chua-uong",
-    size: "20 chai x 108ml",
-    retailPrice: 0, // TODO: giá bán lẻ
-    images: ["/products/ollaa-dau.jpg", "/products/ollaa-nhan.jpg"],
-    highlights: ["72 giờ lên men", "Hương dâu", "Tiện cho gia đình"],
-    status: "available",
-    theme: "pink",
-    badge: "Mới",
-    description:
-      "Ollaa – “Milk everyday, little happy big love”: mỗi ngày một niềm vui nhỏ, một tình yêu lớn. Sữa chua uống lợi khuẩn hương dâu lên men 72 giờ, vị chua ngọt dịu, màu hồng xinh xắn trong chai 108ml nhỏ gọn – món quà vặt yêu thích của bé và cả nhà. Sản phẩm của PG Food, sản xuất tại Trung Sơn, Quảng Đông (Trung Quốc). Hình ảnh trên web chỉ mang tính minh họa.",
-    // Dịch từ nhãn gốc tiếng Anh. TODO: đối chiếu với nhãn phụ tiếng Việt / hồ sơ công bố.
-    ingredients:
-      "Nước tinh khiết, siro bắp giàu fructose, sữa bột gầy (≥2,2%), đường trắng, sữa bột nguyên kem (≥0,2%), glucose, pectin, natri carboxymethyl cellulose, axit lactic, axit citric, sucralose, acesulfame kali, kali sorbat, màu tartrazine, màu sunset yellow, màu caramel, lợi khuẩn (Lactobacillus delbrueckii subsp. bulgaricus, Streptococcus salivarius subsp. thermophilus, Bifidobacterium animalis subsp. lactis), hương liệu thực phẩm. Dị ứng: có sữa và sản phẩm từ sữa (chứa lactose). Đạm ≥0,7 g/100 g. Giá trị dinh dưỡng trong 100 ml: năng lượng 48,8 kcal · đạm 0,7 g · chất béo 0,18 g (bão hòa 0,11 g) · carbohydrate 6,8 g (tổng đường 5,0 g) · natri 38 mg.",
-    storage:
-      "Bảo quản ở nhiệt độ phòng, tránh ánh nắng trực tiếp; sau khi mở nắp nên để lạnh và dùng sớm. Ngon hơn khi uống lạnh. Hạn sử dụng 9 tháng – ngày sản xuất và hạn dùng in trên thân chai hoặc nắp. Có thể có ít cặn lắng tự nhiên, lắc đều trước khi uống. Không dùng nếu chai phồng, sữa tách lớp hoặc vón cục; liên hệ nhà phân phối để được đổi.",
-  },
-  {
-    slug: "ollaa-thung-80",
-    name: "Sữa chua uống lợi khuẩn Ollaa hương dâu – Thùng 80 chai",
-    category: "sua-chua-uong",
-    size: "80 chai x 108ml",
-    retailPrice: 0, // TODO: giá bán lẻ
-    images: ["/products/ollaa-dau.jpg", "/products/ollaa-nhan.jpg"],
-    highlights: ["72 giờ lên men", "Hương dâu", "Tiết kiệm nhất"],
-    status: "available",
-    theme: "pink",
-    badge: "Mới",
-    description:
-      "Ollaa – “Milk everyday, little happy big love”: mỗi ngày một niềm vui nhỏ, một tình yêu lớn. Sữa chua uống lợi khuẩn hương dâu lên men 72 giờ, vị chua ngọt dịu, màu hồng xinh xắn trong chai 108ml nhỏ gọn – món quà vặt yêu thích của bé và cả nhà. Sản phẩm của PG Food, sản xuất tại Trung Sơn, Quảng Đông (Trung Quốc). Hình ảnh trên web chỉ mang tính minh họa.",
-    // Dịch từ nhãn gốc tiếng Anh. TODO: đối chiếu với nhãn phụ tiếng Việt / hồ sơ công bố.
-    ingredients:
-      "Nước tinh khiết, siro bắp giàu fructose, sữa bột gầy (≥2,2%), đường trắng, sữa bột nguyên kem (≥0,2%), glucose, pectin, natri carboxymethyl cellulose, axit lactic, axit citric, sucralose, acesulfame kali, kali sorbat, màu tartrazine, màu sunset yellow, màu caramel, lợi khuẩn (Lactobacillus delbrueckii subsp. bulgaricus, Streptococcus salivarius subsp. thermophilus, Bifidobacterium animalis subsp. lactis), hương liệu thực phẩm. Dị ứng: có sữa và sản phẩm từ sữa (chứa lactose). Đạm ≥0,7 g/100 g. Giá trị dinh dưỡng trong 100 ml: năng lượng 48,8 kcal · đạm 0,7 g · chất béo 0,18 g (bão hòa 0,11 g) · carbohydrate 6,8 g (tổng đường 5,0 g) · natri 38 mg.",
-    storage:
-      "Bảo quản ở nhiệt độ phòng, tránh ánh nắng trực tiếp; sau khi mở nắp nên để lạnh và dùng sớm. Ngon hơn khi uống lạnh. Hạn sử dụng 9 tháng – ngày sản xuất và hạn dùng in trên thân chai hoặc nắp. Có thể có ít cặn lắng tự nhiên, lắc đều trước khi uống. Không dùng nếu chai phồng, sữa tách lớp hoặc vón cục; liên hệ nhà phân phối để được đổi.",
-  },
+    theme,
+    description: `Ollaa – “Milk everyday, little happy big love”: mỗi ngày một niềm vui nhỏ, một tình yêu lớn. Sữa chua uống lợi khuẩn ${flavor} lên men 72 giờ, ${taste}, đựng trong chai 108ml nhỏ gọn – món quà vặt yêu thích của bé và cả nhà. Sản phẩm của PG Food, sản xuất tại Trung Sơn, Quảng Đông (Trung Quốc). Hình ảnh trên web chỉ mang tính minh họa.`,
+    ingredients: ollaaIngredients,
+    storage: ollaaStorage,
+  };
+}
+
+const ollaaFlavors: Product[] = [
+  ollaa("ollaa-dau", "dau", "hương dâu", "vị chua ngọt dịu thơm mùi dâu", "pink"),
+  ollaa("ollaa-nguyen-ban", "nguyen-ban", "vị nguyên bản", "vị sữa chua thanh mát, chua ngọt hài hòa", "green"),
+  ollaa("ollaa-viet-quat", "viet-quat", "hương việt quất", "vị chua ngọt dịu thơm mùi việt quất", "purple"),
+  ollaa("ollaa-dua", "dua", "hương dứa", "vị chua ngọt tươi mát thơm mùi dứa", "yellow"),
+];
+
+export const products: Product[] = [
+  ...ollaaFlavors,
   {
     slug: "chun-yi-tian-loc-4",
     theme: "red",

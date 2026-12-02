@@ -10,7 +10,10 @@ const nextConfig: NextConfig = {
       { source: "/gio-hang", destination: "/mua-hang", permanent: true },
       { source: "/dat-hang", destination: "/mua-hang", permanent: true },
       { source: "/dat-hang/:path*", destination: "/mua-hang", permanent: true },
-      { source: "/san-pham/ollaa-huong-dau", destination: "/san-pham/ollaa-loc-4", permanent: true },
+      { source: "/san-pham/ollaa-huong-dau", destination: "/san-pham/ollaa-dau", permanent: true },
+      { source: "/san-pham/ollaa-loc-4", destination: "/san-pham/ollaa-dau", permanent: true },
+      { source: "/san-pham/ollaa-khay-20", destination: "/san-pham/ollaa-dau", permanent: true },
+      { source: "/san-pham/ollaa-thung-80", destination: "/san-pham/ollaa-dau", permanent: true },
     ];
   },
 };
