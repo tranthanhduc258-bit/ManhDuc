@@ -46,10 +46,10 @@ export function HeroSlider({ cytImage, cytAlt }: { cytImage: string; cytAlt: str
           Lên men 72 giờ, vị chua ngọt dịu, chai 108ml xinh xắn – mỗi ngày một niềm vui nhỏ cho bé và cả nhà.
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
-          <Link href="/mua-hang?sp=ollaa-huong-dau" className="btn btn-red btn-shine text-lg">
+          <Link href="/mua-hang?sp=ollaa-loc-4" className="btn btn-red btn-shine text-lg">
             Đặt mua Ollaa <ArrowRightIcon width={20} height={20} />
           </Link>
-          <Link href="/san-pham/ollaa-huong-dau" className="btn btn-ghost text-lg">Xem sản phẩm</Link>
+          <Link href="/san-pham/ollaa-loc-4" className="btn btn-ghost text-lg">Xem sản phẩm</Link>
         </div>
       </div>
       <div className="order-first mx-auto w-full max-w-[300px] md:order-none md:max-w-none">
