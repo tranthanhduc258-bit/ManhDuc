@@ -9,6 +9,7 @@ import { Price } from "@/components/ui/Price";
 import { Curve } from "@/components/ui/Scenery";
 import { MilkBackground } from "@/components/ui/MilkBackground";
 import type { Product } from "@/data/products";
+import { categories } from "@/data/categories";
 
 /** Nền màu theo dòng sản phẩm: Ollaa hồng dâu, Chun Yi Tian đỏ kem */
 const blob = {
@@ -17,6 +18,8 @@ const blob = {
   green: "from-[#d4f0d2] via-[#e9f8e7] to-[#f6fcf5]",
   purple: "from-[#e2d9fb] via-[#efe9fd] to-[#f8f5ff]",
   yellow: "from-[#ffeeb0] via-[#fff6d6] to-[#fffcef]",
+  blue: "from-[#d6e8fb] via-[#e9f3fd] to-[#f6faff]",
+  brown: "from-[#f0dcc8] via-[#f8ece0] to-[#fdf8f2]",
 } as const;
 
 /**
@@ -25,6 +28,10 @@ const blob = {
  */
 export function ProductLines({ products }: { products: Product[] }) {
   const [open, setOpen] = useState<Product | null>(null);
+  // Chia theo ngành hàng; chỉ hiện các ngành đang có sản phẩm
+  const lines = categories.filter((c) => products.some((p) => p.category === c.slug));
+  const [cat, setCat] = useState<string>(lines[0]?.slug ?? "");
+  const shown = products.filter((p) => p.category === cat).slice(0, 8);
 
   useEffect(() => {
     if (!open) return;
@@ -44,11 +51,19 @@ export function ProductLines({ products }: { products: Product[] }) {
       <div className="mx-auto max-w-6xl px-4">
         <div className="text-center">
           <p className="eyebrow">Sản phẩm PG Food</p>
-          <h2 className="section-title title-grad mt-1 text-2xl md:text-4xl">Sữa chua uống lợi khuẩn</h2>
-          <p className="mx-auto mt-3 max-w-xl font-semibold text-ink/70">Ollaa 4 hương vị và Chun Yi Tian – bấm vào sản phẩm để xem lớn hơn. Ollaa bán theo vỉ 5 chai và thùng 80 chai.</p>
+          <h2 className="section-title title-grad mt-1 text-2xl md:text-4xl">Các ngành hàng</h2>
+          <p className="mx-auto mt-3 max-w-xl font-semibold text-ink/70">Chọn ngành hàng, bấm vào sản phẩm để xem lớn hơn.</p>
         </div>
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {products.map((p, i) => (
+        <div role="tablist" aria-label="Ngành hàng" className="-mx-4 mt-8 flex gap-2 overflow-x-auto px-4 pb-1 md:justify-center">
+          {lines.map((c) => (
+            <button key={c.slug} type="button" role="tab" aria-selected={cat === c.slug} onClick={() => setCat(c.slug)}
+              className={`min-h-11 shrink-0 rounded-full px-5 text-[15px] font-extrabold transition ${cat === c.slug ? "bg-pg-red text-white shadow-md" : "bg-white text-pg-blue ring-1 ring-[var(--color-sky)] hover:bg-pg-blue/10"}`}>
+              {c.name}
+            </button>
+          ))}
+        </div>
+        <ul key={cat} className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {shown.map((p, i) => (
             <m.li
               key={p.slug}
               initial={{ opacity: 0, y: 60, scale: 0.6, rotate: i % 2 ? 8 : -8 }}
@@ -77,7 +92,7 @@ export function ProductLines({ products }: { products: Product[] }) {
           ))}
         </ul>
         <div className="mt-8 text-center">
-          <Link href="/san-pham" className="btn btn-ghost">Xem tất cả sản phẩm</Link>
+          <Link href={`/san-pham?nganh=${cat}`} className="btn btn-ghost">Xem tất cả sản phẩm</Link>
         </div>
       </div>
       <Curve position="bottom" color="#ffffff" />

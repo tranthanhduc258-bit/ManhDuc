@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { categories } from "@/data/categories";
 import { products } from "@/data/products";
@@ -11,6 +11,11 @@ import { t } from "@/i18n";
 
 export function ProductGrid() {
   const [cat, setCat] = useState<string>("all");
+  // ?nganh=slug → mở sẵn ngành hàng (từ trang chủ)
+  useEffect(() => {
+    const n = new URLSearchParams(window.location.search).get("nganh");
+    if (n && categories.some((c) => c.slug === n)) setCat(n);
+  }, []);
   const list = products.filter((p) => cat === "all" || p.category === cat);
   const available = list.filter((p) => p.status === "available");
   const coming = list.filter((p) => p.status === "coming-soon");

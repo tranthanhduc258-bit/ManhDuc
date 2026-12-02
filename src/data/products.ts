@@ -16,7 +16,7 @@ export type Product = {
   status: "available" | "coming-soon";
   featured?: boolean;
   /** Màu chủ đạo của dòng sản phẩm trên web: "pink" (Ollaa) | "red" (Chun Yi Tian) */
-  theme?: "pink" | "red" | "green" | "purple" | "yellow";
+  theme?: "pink" | "red" | "green" | "purple" | "yellow" | "blue" | "brown";
   /** Nhãn nổi bật trên thẻ, ví dụ "Mới" */
   badge?: string;
   /** Các quy cách bán của cùng một sản phẩm (khách chọn khi đặt mua). Bỏ trống → dùng `size`. */
@@ -116,5 +116,134 @@ export const products: Product[] = [
     featured: true,
   },
 ];
+
+/** ===== BÁNH KẸO & ĐỒ ĂN VẶT – thông tin đọc từ ảnh bao bì; TODO: đối chiếu nhãn phụ tiếng Việt, điền giá ===== */
+const snack = (p: Omit<Product, "status" | "retailPrice"> & { retailPrice?: number }): Product => ({
+  status: "available",
+  retailPrice: 0, // TODO: giá bán lẻ
+  ...p,
+});
+
+products.push(
+  snack({
+    slug: "banh-que-socola-thick-cut",
+    name: "Bánh que phủ socola Thick-Cut (Qiaomannong) – 4 vị",
+    category: "banh-quy",
+    size: "Hộp 15g · thùng 12 x 20 hộp",
+    images: ["/products/banh-que-thick-cut.jpg"],
+    highlights: ["Vị sữa, dâu, cacao, matcha", "Que bánh phủ socola giòn", "Hạn dùng 12 tháng"],
+    theme: "blue",
+    featured: true,
+    description:
+      "Bánh que giòn phủ lớp socola dày, rắc hạt cốm giòn bên ngoài. Có 4 vị: sữa thơm béo, dâu chua ngọt, cacao đậm đà và matcha thanh mát. Hộp nhỏ 15g tiện mang theo, phù hợp làm quà vặt cho bé và dân văn phòng.",
+    ingredients: "Bánh que phủ socola (sản phẩm socola dùng bơ cacao thay thế). Thành phần chi tiết in trên bao bì.",
+    storage: "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nhiệt độ cao. Hạn sử dụng 12 tháng, ngày sản xuất in trên bao bì.",
+  }),
+  snack({
+    slug: "banh-quy-nhan-shin-choctim",
+    name: "Bánh quy nhân Crayon Shin-chan × Choctim",
+    category: "banh-quy",
+    size: "Hộp 48g",
+    images: ["/products/banh-quy-shin.jpg"],
+    highlights: ["Vị socola, vị dâu", "Nhân kem mềm", "Kèm thẻ hình Shin"],
+    theme: "brown",
+    featured: true,
+    description:
+      "Bánh quy giòn nhân kem, hộp in hình nhân vật Shin cậu bé bút chì đáng yêu. Hai vị socola thơm đậm và dâu ngọt dịu. Mỗi hộp kèm 1 thẻ hình sưu tầm.",
+    ingredients: "Thành phần chi tiết in trên bao bì.",
+    storage: "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp. Ngày sản xuất và hạn dùng in ở đáy hộp.",
+  }),
+  snack({
+    slug: "banh-quy-pizza-heshan",
+    name: "Bánh quy pizza mix vị HeShan",
+    category: "banh-quy",
+    size: "Túi 206g · thùng 16 túi",
+    images: ["/products/banh-quy-heshan.jpg"],
+    highlights: ["6 vị trong một túi", "Gói nhỏ riêng từng chiếc", "Hợp làm quà"],
+    theme: "pink",
+    featured: true,
+    description:
+      "Bánh quy đế giòn hình pizza mini với nhiều lớp nhân: socola dâu, sữa hạnh nhân, socola, sữa chua nam việt quất, sữa hạt trái cây. Mỗi chiếc đóng gói riêng, túi 206g nhiều vị.",
+    ingredients: "Thành phần chi tiết in trên bao bì.",
+    storage: "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp. Hạn dùng in trên bao bì.",
+  }),
+  snack({
+    slug: "keo-boc-dau-tay-say-lanh",
+    name: "Kẹo bọc dâu tây sấy lạnh Te Yi Shi – 4 vị",
+    category: "keo-socola",
+    size: "Gói 60g · thùng 40 gói",
+    images: ["/products/keo-dau-tay-say-lanh.jpg"],
+    highlights: ["Nguyên trái dâu sấy lạnh", "Vị matcha, sữa, socola, hoa hồng", "Gói 60g"],
+    theme: "pink",
+    featured: true,
+    description:
+      "Nguyên trái dâu tây sấy lạnh giòn xốp, bọc ngoài lớp socola mịn. Có 4 vị: matcha, sữa, socola và hoa hồng. Chua nhẹ của dâu hòa với vị ngọt béo của lớp vỏ.",
+    ingredients: "Dâu tây sấy lạnh, lớp phủ socola theo vị. Thành phần chi tiết in trên bao bì.",
+    storage: "Bảo quản nơi khô ráo, thoáng mát, tránh nhiệt độ cao để socola không chảy. Hạn dùng in trên bao bì.",
+  }),
+  snack({
+    slug: "socola-marshmallow-matcha-oi",
+    name: "Kẹo marshmallow phủ socola vị matcha ổi",
+    category: "keo-socola",
+    size: "Gói 52g",
+    images: ["/products/marshmallow-matcha-oi.jpg"],
+    highlights: ["Marshmallow mềm xốp", "Phủ socola vị ổi", "Nhân matcha"],
+    theme: "green",
+    description: "Viên marshmallow mềm xốp phủ socola vị ổi hồng, lõi matcha thanh nhẹ – vị chua ngọt lạ miệng.",
+    ingredients: "Sản phẩm socola phủ. Thành phần chi tiết in trên bao bì.",
+    storage: "Bảo quản nơi khô ráo, thoáng mát, tránh nhiệt độ cao. Hạn dùng in trên bao bì.",
+  }),
+  snack({
+    slug: "keo-cao-su-bingo-bum",
+    name: "Kẹo cao su xúc xắc nhân thạch chảy Bingo Bum",
+    category: "keo-cao-su",
+    size: "Lọ 200 viên x 4g · thùng 12 lọ",
+    images: ["/products/keo-bingo-bum.jpg"],
+    highlights: ["Hình xúc xắc vui nhộn", "Nhân thạch chảy", "Lọ 200 viên"],
+    theme: "blue",
+    featured: true,
+    description:
+      "Kẹo cao su hình xúc xắc, bên trong có nhân thạch chảy nhiều màu. Lọ 200 viên phù hợp bày bán lẻ tại cửa hàng tạp hóa, căng tin trường học.",
+    ingredients: "Thành phần chi tiết in trên bao bì.",
+    storage: "Bảo quản nơi khô ráo, thoáng mát, đậy kín nắp sau khi mở. Hạn dùng in trên bao bì.",
+  }),
+  snack({
+    slug: "keo-cao-su-extra",
+    name: "Kẹo cao su Wrigley's Extra – lọ",
+    category: "keo-cao-su",
+    size: "Lọ",
+    images: ["/products/keo-cao-su-extra.jpg"],
+    highlights: ["Vị việt quất, bạc hà, dâu", "Dạng lọ tiện dụng"],
+    theme: "green",
+    description: "Kẹo cao su Wrigley's Extra dạng lọ với các vị việt quất, bạc hà và dâu. Hơi thở thơm mát, tiện để trên xe hoặc bàn làm việc.",
+    ingredients: "Thành phần chi tiết in trên bao bì.",
+    storage: "Bảo quản nơi khô ráo, thoáng mát. Hạn dùng in trên bao bì.",
+  }),
+  snack({
+    slug: "mi-gion-funny-castle",
+    name: "Mì giòn tẩm gia vị Funny Castle",
+    category: "mi-an-vat",
+    size: "Gói 28g · thùng 20 bịch x 12 gói",
+    images: ["/products/mi-gion-funny-castle.jpg"],
+    highlights: ["Mì giòn ăn liền", "Vị gà", "Gói nhỏ 28g"],
+    theme: "red",
+    featured: true,
+    description: "Mì giòn tẩm gia vị vị gà, ăn trực tiếp như snack. Gói nhỏ 28g, giòn rụm đậm vị – món ăn vặt quen thuộc của học sinh.",
+    ingredients: "Thành phần chi tiết in trên bao bì.",
+    storage: "Bảo quản nơi khô ráo, thoáng mát. Dùng ngay sau khi mở gói. Hạn dùng in trên bao bì.",
+  }),
+  snack({
+    slug: "mi-udon-tron-kong-chai-dao",
+    name: "Mì udon trộn sốt tương Kong Chai Dao",
+    category: "mi-an-vat",
+    size: "Gói 230g (mì 200g + sốt 30g)",
+    images: ["/products/mi-udon-kong-chai-dao.jpg"],
+    highlights: ["Sẵn sàng sau 60 giây", "Mì tươi ít béo, ít muối", "Kèm gói sốt tương"],
+    theme: "blue",
+    description: "Mì udon tươi sợi to dai kèm gói sốt tương đậm đà. Chế biến nhanh khoảng 60 giây – tiện cho bữa sáng hoặc bữa phụ.",
+    ingredients: "Mì udon tươi, gói sốt tương. Thành phần chi tiết in trên bao bì.",
+    storage: "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp. Hạn dùng in trên bao bì.",
+  }),
+);
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);

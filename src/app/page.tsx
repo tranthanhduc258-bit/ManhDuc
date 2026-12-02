@@ -5,7 +5,7 @@ import { ProductLines } from "@/components/home/ProductLines";
 import { products } from "@/data/products";
 
 export default function HomePage() {
-  const featured = products.filter((p) => p.featured && p.status === "available").slice(0, 4);
+  const featured = products.filter((p) => p.status === "available");
   return (
     <>
       <HomeHero />
