@@ -6,7 +6,6 @@ import { useState } from "react";
 import { BacteriaIcon, ClockIcon, SparkIcon, TruckIcon } from "@/components/Icons";
 import { CountUp } from "@/components/ui/CountUp";
 import { MilkBackground } from "@/components/ui/MilkBackground";
-import { Slogan } from "@/components/ui/Slogan";
 
 /** "Bé vui mỗi ngày": hai bé Ollaa ở giữa, 4 lợi ích chia hai bên (chữ viết tay như Titimilk) */
 const benefits = [
@@ -56,9 +55,7 @@ export function BenefitRing() {
     <section className="halftone relative isolate overflow-hidden py-14 md:py-20">
       <MilkBackground variant="page" />
       <div className="mx-auto max-w-6xl px-4 text-center">
-        <p className="text-5xl tracking-tight md:text-7xl">
-          <Slogan neon />
-        </p>
+        <p className="eyebrow">PG Food</p>
         <h2 className="section-title title-grad mt-1 text-2xl md:text-4xl">Mỗi ngày một niềm vui nhỏ</h2>
         <p className="font-script mt-2 text-xl text-[var(--color-pink)] md:text-2xl">Little happy, big love</p>
       </div>
