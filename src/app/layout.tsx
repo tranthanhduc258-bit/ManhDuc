@@ -1,20 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Be_Vietnam_Pro } from "next/font/google";
+import { Nunito, Pacifico } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { Header } from "@/components/layout/Header";
+import { TopBar } from "@/components/layout/TopBar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingContact } from "@/components/layout/FloatingContact";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { site, siteUrl } from "@/data/site";
 import { organizationLd, localBusinessLd } from "@/lib/seo";
 
-const font = Be_Vietnam_Pro({
+const font = Nunito({
   subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: ["400", "600", "700", "800", "900"],
   variable: "--font-be-vietnam",
   display: "swap",
 });
+/** Chữ viết tay cho câu khẩu hiệu */
+const script = Pacifico({ subsets: ["latin", "vietnamese"], weight: "400", variable: "--font-script", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -44,12 +47,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="vi" className={font.variable} data-scroll-behavior="smooth">
+    <html lang="vi" className={`${font.variable} ${script.variable}`} data-scroll-behavior="smooth">
       <body className="min-h-dvh">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
           Bỏ qua menu
         </a>
         <Providers>
+          <TopBar />
           <Header />
           <main id="main">{children}</main>
           <Footer />

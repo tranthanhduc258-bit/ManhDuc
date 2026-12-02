@@ -27,7 +27,7 @@ export function PageHero({
   kicker?: React.ReactNode;
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-cream/70 pb-14 pt-8 md:pb-20 md:pt-12">
+    <section className="relative isolate overflow-hidden bg-gradient-to-b from-[#d6ecfb] via-[#eaf5fd] to-white pb-14 pt-8 md:pb-20 md:pt-12">
       <MilkBackground variant="page" />
       <div className="mx-auto max-w-6xl px-4">
         {crumbs.length > 0 && (

@@ -2,8 +2,12 @@
 
 /* ===== MÀU SẮC PG FOOD (lấy từ logo) ===== */
 @theme {
-  --color-milk: #fffdf6;      /* nền chính – trắng sữa */
-  --color-cream: #fbf6e9;     /* nền phụ – kem sữa */
+  --color-milk: #ffffff;      /* nền chính – trắng */
+  --color-cream: #eef6fd;     /* nền phụ – xanh trời nhạt */
+  --color-sky: #e3f1fc;       /* xanh trời nhạt đậm hơn */
+  --color-sky-deep: #0b6fb8;  /* dải xanh trên cùng */
+  --color-pink: #ec4f86;      /* hồng dâu – dòng Ollaa */
+  --color-pink-soft: #fde7ef;
   --color-pg-blue: #1e3a78;   /* xanh dương PG – chủ đạo */
   --color-pg-blue-light: #2c4f9a;
   --color-pg-logo-blue: #1f4fa8; /* xanh dương chữ G trong logo */
@@ -321,3 +325,22 @@ textarea.field[data-filled="true"]:not(:focus) { background-position: right 0.9r
 
 /* Ẩn thanh Zalo/Gọi ở đáy khi đang nhập liệu (bàn phím mở) để không che nút Gửi */
 body:has(input:focus, textarea:focus, select:focus) .mobile-contact-bar { display: none; }
+
+/* ===== PHONG CÁCH MỚI (trời xanh – nông trại sữa) ===== */
+.font-script { font-family: var(--font-script), "Brush Script MT", cursive; font-weight: 400; letter-spacing: 0; }
+.eyebrow { font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; color: var(--color-sky-deep); }
+.section-title { font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; }
+/* nền chấm bi nhẹ */
+.halftone { background-image: radial-gradient(rgba(11, 111, 184, 0.12) 1.4px, transparent 1.6px); background-size: 18px 18px; }
+@keyframes ingredient-bob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-10px) rotate(6deg); } }
+.ingredient-bob { animation: ingredient-bob 5s ease-in-out infinite; }
+@keyframes ollaa-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.ollaa-float { animation: ollaa-float 4s ease-in-out infinite; }
+@keyframes cloud-drift { from { transform: translateX(-8%); } to { transform: translateX(8%); } }
+.cloud-drift { animation: cloud-drift 22s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .ingredient-bob, .ollaa-float, .cloud-drift { animation: none !important; } }
+
+/* chữ thương hiệu nhún nhảy từng chữ */
+.bounce-letters span { display: inline-block; animation: letter-hop 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * 0.12s); }
+@keyframes letter-hop { 0%, 60%, 100% { transform: translateY(0) rotate(0); } 20% { transform: translateY(-14px) rotate(-4deg); } 35% { transform: translateY(0) rotate(2deg); } 45% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .bounce-letters span { animation: none !important; } }

@@ -1,64 +1,75 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MailIcon, PhoneIcon, PinIcon } from "@/components/Icons";
+import { MailIcon, PhoneIcon, PinIcon, ShieldIcon } from "@/components/Icons";
+import { SkyScene } from "@/components/ui/Scenery";
 import { Slogan } from "@/components/ui/Slogan";
 import { policies } from "@/data/policies";
 import { site } from "@/data/site";
 import { t } from "@/i18n";
 import { navItems } from "./nav";
 
+/** Chân trang kiểu nông trại: 4 cột liên hệ, logo khung tròn, đồng cỏ bò sữa, dải thông tin công ty */
 export function Footer() {
+  const cols = [
+    { Icon: PinIcon, title: "Địa chỉ", body: site.address },
+    { Icon: PhoneIcon, title: "Hotline / Zalo", body: site.hotline, href: `tel:${site.hotlineRaw}` },
+    { Icon: MailIcon, title: "Email", body: site.email, href: `mailto:${site.email}` },
+    { Icon: ShieldIcon, title: t.footer.taxCode, body: site.taxCode },
+  ];
   return (
-    <footer className="relative mt-16 bg-pg-blue text-white/85">
-      <svg aria-hidden viewBox="0 0 1440 60" preserveAspectRatio="none" className="absolute -top-[39px] left-0 h-10 w-full text-pg-blue">
-        <path fill="currentColor" d="M0 40c160-30 320-30 480 0s320 30 480 0 320-30 480 0v20H0z" />
-      </svg>
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-8 px-4 py-12 md:grid-cols-12 md:gap-10">
-        <div className="col-span-2 md:col-span-5">
-          <div className="inline-flex items-center gap-3 rounded-2xl bg-milk px-3 py-2">
-            <Image src={site.logo} alt="PG Food" width={462} height={394} className="h-14 w-auto" sizes="70px" />
-            <Slogan className="text-xl" />
-          </div>
-          <p className="mt-4 text-[15px] font-bold uppercase tracking-wide text-white">{site.companyName}</p>
-          <p className="text-sm text-white/70">{site.companyNameEn}</p>
-          <ul className="mt-4 space-y-2 text-sm">
-            <li>{t.footer.taxCode}: <span className="font-semibold text-white">{site.taxCode}</span></li>
-            <li>{t.footer.representative}: {site.representative}</li>
-            <li className="flex gap-2"><PinIcon width={18} height={18} className="mt-0.5 shrink-0 text-pg-gold" />{site.address}</li>
-            <li className="flex gap-2"><PhoneIcon width={18} height={18} className="mt-0.5 shrink-0 text-pg-gold" />
-              <a href={`tel:${site.hotlineRaw}`} className="font-semibold text-white hover:text-pg-gold">Hotline / Zalo: {site.hotline}</a>
+    <footer className="relative mt-10 isolate overflow-hidden">
+      <SkyScene className="absolute inset-0 -z-20 h-full w-full" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-white via-white/70 to-transparent" />
+      <div className="mx-auto max-w-6xl px-4 pt-14">
+        <ul className="grid grid-cols-2 gap-6 text-center md:grid-cols-4">
+          {cols.map(({ Icon, title, body, href }) => (
+            <li key={title} className="flex flex-col items-center">
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-white text-[var(--color-sky-deep)] shadow-md ring-4 ring-[var(--color-sky)]">
+                <Icon width={22} height={22} />
+              </span>
+              <p className="mt-2 text-sm font-extrabold uppercase tracking-wide text-pg-blue">{title}</p>
+              {href ? (
+                <a href={href} className="mt-1 break-all text-sm font-semibold text-ink/75 hover:text-pg-blue">{body}</a>
+              ) : (
+                <p className="mt-1 text-sm font-semibold text-ink/75">{body}</p>
+              )}
             </li>
-            <li className="flex gap-2"><MailIcon width={18} height={18} className="mt-0.5 shrink-0 text-pg-gold" />
-              <a href={`mailto:${site.email}`} className="break-all hover:text-pg-gold">{site.email}</a>
-            </li>
-          </ul>
-        </div>
-
-        <div className="col-span-1 md:col-span-3">
-          <h2 className="text-base font-bold text-white">PG Food</h2>
-          <ul className="mt-3 space-y-1 text-sm">
-            {navItems.map((n) => (
-              <li key={n.href}><Link href={n.href} className="inline-flex min-h-9 items-center hover:text-pg-gold">{n.label}</Link></li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="col-span-1 md:col-span-4">
-          <h2 className="text-base font-bold text-white">{t.footer.policies}</h2>
-          <ul className="mt-3 space-y-1 text-sm">
-            {policies.map((p) => (
-              <li key={p.slug}><Link href={`/chinh-sach/${p.slug}`} className="inline-flex min-h-9 items-center hover:text-pg-gold">{p.title}</Link></li>
-            ))}
-          </ul>
-          {site.bctNotified.enabled && (
-            <a href={site.bctNotified.url || "#"} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block">
-              <Image src={site.bctNotified.image} alt="Đã thông báo Bộ Công Thương" width={150} height={57} />
-            </a>
-          )}
+          ))}
+        </ul>
+        <div className="mt-10 flex flex-col items-center">
+          <Link href="/" className="grid h-36 w-36 place-items-center rounded-full border-2 border-dashed border-pg-blue/40 bg-white/90 shadow-lg" aria-label="PG Food – Trang chủ">
+            <Image src={site.logo} alt="PG Food" width={462} height={394} className="h-24 w-auto" sizes="110px" />
+          </Link>
+          <Slogan className="mt-3 text-2xl" />
         </div>
       </div>
-      <div className="border-t border-white/10 px-4 pb-24 pt-4 text-center text-xs md:pb-4 text-white/60">
-        © {new Date().getFullYear()} {t.footer.rights} {site.companyName}
+      <div className="h-40 md:h-56" />
+      <div className="bg-pg-blue/90 text-white/85 backdrop-blur-sm">
+        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 text-sm md:grid-cols-[1.4fr_1fr_1fr]">
+          <div>
+            <p className="font-extrabold uppercase tracking-wide text-white">{site.companyName}</p>
+            <p className="text-white/70">{site.companyNameEn}</p>
+            <p className="mt-2">{t.footer.representative}: {site.representative}</p>
+            {site.bctNotified.enabled && (
+              <a href={site.bctNotified.url || "#"} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block">
+                <Image src={site.bctNotified.image} alt="Đã thông báo Bộ Công Thương" width={150} height={57} />
+              </a>
+            )}
+          </div>
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-1">
+            {navItems.map((n) => (
+              <li key={n.href}><Link href={n.href} className="inline-flex min-h-8 items-center hover:text-pg-gold">{n.label}</Link></li>
+            ))}
+          </ul>
+          <ul className="space-y-1">
+            {policies.map((p) => (
+              <li key={p.slug}><Link href={`/chinh-sach/${p.slug}`} className="inline-flex min-h-8 items-center hover:text-pg-gold">{p.title}</Link></li>
+            ))}
+          </ul>
+        </div>
+        <div className="border-t border-white/10 px-4 py-3 text-center text-xs text-white/60">
+          © {new Date().getFullYear()} {t.footer.rights} {site.companyName}
+        </div>
       </div>
     </footer>
   );

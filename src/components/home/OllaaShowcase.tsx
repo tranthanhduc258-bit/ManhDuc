@@ -113,7 +113,7 @@ function Bottle() {
       <path d="M104 70 L196 70 C 203 96 232 102 236 126 L 236 152 C 236 172 214 180 214 198 C 214 216 246 224 250 252 L 250 426 Q 250 452 224 452 L 76 452 Q 50 452 50 426 L 50 252 C 54 224 86 216 86 198 C 86 180 64 172 64 152 L 64 126 C 68 102 97 96 104 70 Z" fill="url(#ob)" />
       <g clipPath="url(#obClip)">
         {/* dải chữ trên vai chai */}
-        <text x="150" y="146" textAnchor="middle" fontSize="15" fontWeight="900" fill="#e0457a" fontFamily="Georgia, serif" letterSpacing="0.5">LITTLE HAPPY · BIG LOVE</text>
+        <text x="150" y="146" textAnchor="middle" fontSize="11.5" fontWeight="900" fill="#e0457a" fontFamily="Georgia, serif" letterSpacing="0.3">LITTLE HAPPY · BIG LOVE</text>
         {/* nhãn */}
         <image href="/products/ollaa-label-art.png" x="54" y="236" width="192" height="191" preserveAspectRatio="xMidYMid meet" />
         {/* bóng sáng */}
@@ -159,15 +159,9 @@ export function OllaaShowcase() {
       }}
       onPointerDown={() => setBoing((b) => b + 1)}
     >
-      {/* nền: vòng hồng tỏa sáng + sữa bắn phía sau */}
+      {/* nền: vòng hồng tỏa sáng */}
       <div aria-hidden className="absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgba(255,214,226,.95),rgba(255,182,204,.45)_45%,rgba(255,182,204,0)_70%)]" />
-      <svg aria-hidden viewBox="0 0 400 140" className="absolute inset-x-[2%] bottom-[11%] w-[96%]">
-        <path d="M20 120 C 40 80 60 60 70 30 C 76 60 90 70 110 64 C 100 90 130 96 150 100 L 250 100 C 270 96 300 90 290 64 C 310 70 324 60 330 30 C 340 60 360 80 380 120 Z" fill="#fff" opacity="0.95" />
-        <circle cx="70" cy="18" r="7" fill="#fff" />
-        <circle cx="330" cy="16" r="6" fill="#fff" />
-        <circle cx="96" cy="40" r="4" fill="#fff" />
-        <circle cx="306" cy="42" r="4" fill="#fff" />
-      </svg>
+
       {/* bục trưng bày */}
       <div aria-hidden className="absolute bottom-[3%] left-1/2 h-[12%] w-[64%] -translate-x-1/2 rounded-[50%] bg-gradient-to-b from-white to-[#f7dbe4] shadow-[0_18px_30px_-16px_rgba(194,62,108,.45)]" />
 
