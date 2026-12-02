@@ -21,7 +21,7 @@ export const site = {
 
   /** Thông tin chuyển khoản hiển thị ở trang Đặt hàng & chính sách thanh toán */
   bank: {
-    // TODO: anh điền thông tin tài khoản ngân hàng thật. Khi còn trống, web chỉ ghi "nhân viên sẽ gửi thông tin chuyển khoản".
+    // TODO: điền thông tin tài khoản ngân hàng thật. Khi còn trống, web chỉ ghi "nhân viên sẽ gửi thông tin chuyển khoản".
     bankName: "",
     accountNumber: "",
     accountName: "",

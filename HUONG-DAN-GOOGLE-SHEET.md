@@ -1,7 +1,7 @@
 # Hướng dẫn nhận đơn hàng qua Gmail + Google Sheet
 
 Làm 1 lần, khoảng 10 phút. Sau đó mỗi **đơn mua hàng**, **đăng ký đại lý**, **liên hệ** trên web sẽ:
-1. Gửi **email thông báo** về Gmail (mặc định `manhducai1989@gmail.com`), có sẵn nút 📞 Gọi / 💬 Zalo cho khách.
+1. Gửi **email thông báo** về Gmail (email đặt ở dòng `EMAIL_TO`), có sẵn nút 📞 Gọi / 💬 Zalo cho khách.
 2. Ghi thành **1 dòng trong Google Sheet** để theo dõi, phân công nhân viên.
 
 > Nên làm bằng **chính tài khoản Gmail sẽ nhận đơn**. Mail sẽ được gửi từ tài khoản đó (Google cho phép khoảng 100 mail/ngày với Gmail thường – đủ cho bán hàng hằng ngày).
@@ -13,13 +13,13 @@ Làm 1 lần, khoảng 10 phút. Sau đó mỗi **đơn mua hàng**, **đăng k�
 3. Xóa hết nội dung trong `Code.gs`, dán toàn bộ nội dung file [`google-apps-script/Code.gs`](google-apps-script/Code.gs) vào.
 4. Sửa 2 dòng đầu:
    - `var SECRET = 'DOI-MAT-KHAU-NAY';` → đổi thành mật khẩu riêng (chỉ chữ và số, ví dụ `PgFood2026xyz`). **Ghi lại**.
-   - `var EMAIL_TO = 'manhducai1989@gmail.com';` → email nhận đơn (nhiều email cách nhau dấu phẩy).
+   - `var EMAIL_TO = 'email-nhan-don@congty.vn';` → email nhận đơn (nhiều email cách nhau dấu phẩy).
 5. Bấm 💾 **Lưu**.
 
 ## Bước 2 – Cấp quyền và gửi mail thử
 
 1. Ở ô chọn hàm phía trên, chọn **setup** → bấm **▶ Chạy**.
-2. Google hỏi cấp quyền → chọn tài khoản → **Nâng cao → Đi tới dự án (không an toàn) → Cho phép**. (Đây là mã của chính anh, chỉ dùng Sheet + gửi mail.)
+2. Google hỏi cấp quyền → chọn tài khoản → **Nâng cao → Đi tới dự án (không an toàn) → Cho phép**. (Đây là mã do chính tài khoản của bạn tạo, chỉ dùng Bảng tính và gửi mail.)
 3. Kiểm tra hộp thư: có mail **"✅ PG Food – kết nối Gmail thành công"**. Trong Sheet xuất hiện 3 tab **Đơn hàng / Đại lý / Liên hệ**.
 
 ## Bước 3 – Triển khai thành Web App

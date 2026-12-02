@@ -11,7 +11,7 @@ export const dealerBenefits = [
   { icon: "map", title: "Bảo vệ khu vực", text: "Phân vùng kinh doanh hợp lý, hạn chế cạnh tranh trùng lặp giữa các đại lý." },
 ];
 
-/** Các cấp đại lý. Điều kiện cụ thể (doanh số, số lượng nhập...) anh tự điền nếu muốn công khai. */
+/** Các cấp đại lý. Điều kiện cụ thể (doanh số, số lượng nhập...) tự điền nếu muốn công khai. */
 export const dealerTiers = [
   {
     name: "Cộng tác viên",

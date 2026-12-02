@@ -75,7 +75,7 @@ Tùy chọn thêm: báo qua Telegram (`TELEGRAM_*`) hoặc email qua Resend (`EM
 
 `/` Trang chủ · `/gioi-thieu` · `/san-pham` · `/san-pham/[slug]` · `/mua-hang` (Liên hệ mua hàng) · `/dai-ly` · `/kien-thuc` · `/kien-thuc/[slug]` · `/lien-he` · `/chinh-sach/(giao-hang|doi-tra|bao-mat|thanh-toan)`
 
-## Việc anh cần điền (tìm chữ `TODO` trong `src/data/`)
+## Việc cần điền (tìm chữ `TODO` trong `src/data/`)
 
 - [ ] Giá bán lẻ 3 sản phẩm
 - [ ] Thành phần sản phẩm theo nhãn phụ / hồ sơ công bố, ảnh giấy công bố

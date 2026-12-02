@@ -9,7 +9,7 @@
 var SECRET = 'DOI-MAT-KHAU-NAY';
 
 // Email nhận thông báo. Nhiều email: cách nhau dấu phẩy, ví dụ 'a@gmail.com,b@gmail.com'
-var EMAIL_TO = 'manhducai1989@gmail.com';
+var EMAIL_TO = 'email-nhan-don@congty.vn'; // TODO: đổi thành email nhận đơn thật
 
 var HOTLINE_NAME = 'PG Food';
 

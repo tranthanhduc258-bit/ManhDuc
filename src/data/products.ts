@@ -31,7 +31,7 @@ export type Product = {
 export const defaultProductInfo = {
   description:
     "Sữa chua uống lợi khuẩn Chun Yi Tian được lên men suốt 72 giờ, cho vị chua ngọt dịu, thanh mát và dễ uống. Chai nhỏ 108ml vừa vặn cho một lần thưởng thức – phù hợp để mang theo đi học, đi làm hay dùng cùng cả gia đình mỗi ngày.",
-  // TODO: anh điền đúng thành phần theo nhãn phụ / hồ sơ công bố sản phẩm
+  // TODO: điền đúng thành phần theo nhãn phụ / hồ sơ công bố sản phẩm
   ingredients:
     "Thành phần chi tiết được ghi trên nhãn phụ tiếng Việt của sản phẩm. Thông tin đang được cập nhật trên website.",
   storage:
@@ -53,7 +53,7 @@ export const products: Product[] = [
     badge: "Mới",
     description:
       "Ollaa – “Milk everyday, little happy big love”: mỗi ngày một niềm vui nhỏ, một tình yêu lớn. Sữa chua uống lợi khuẩn hương dâu lên men 72 giờ, vị chua ngọt dịu, màu hồng xinh xắn trong chai 108ml nhỏ gọn – món quà vặt yêu thích của bé và cả nhà. Sản phẩm của PG Food, sản xuất tại Trung Sơn, Quảng Đông (Trung Quốc). Hình ảnh trên web chỉ mang tính minh họa.",
-    // Dịch từ nhãn gốc tiếng Anh. TODO: anh đối chiếu với nhãn phụ tiếng Việt / hồ sơ công bố.
+    // Dịch từ nhãn gốc tiếng Anh. TODO: đối chiếu với nhãn phụ tiếng Việt / hồ sơ công bố.
     ingredients:
       "Nước tinh khiết, siro bắp giàu fructose, sữa bột gầy (≥2,2%), đường trắng, sữa bột nguyên kem (≥0,2%), glucose, pectin, natri carboxymethyl cellulose, axit lactic, axit citric, sucralose, acesulfame kali, kali sorbat, màu tartrazine, màu sunset yellow, màu caramel, lợi khuẩn (Lactobacillus delbrueckii subsp. bulgaricus, Streptococcus salivarius subsp. thermophilus, Bifidobacterium animalis subsp. lactis), hương liệu thực phẩm. Dị ứng: có sữa và sản phẩm từ sữa (chứa lactose). Đạm ≥0,7 g/100 g. Giá trị dinh dưỡng trong 100 ml: năng lượng 48,8 kcal · đạm 0,7 g · chất béo 0,18 g (bão hòa 0,11 g) · carbohydrate 6,8 g (tổng đường 5,0 g) · natri 38 mg.",
     storage:
@@ -72,7 +72,7 @@ export const products: Product[] = [
     badge: "Mới",
     description:
       "Ollaa – “Milk everyday, little happy big love”: mỗi ngày một niềm vui nhỏ, một tình yêu lớn. Sữa chua uống lợi khuẩn hương dâu lên men 72 giờ, vị chua ngọt dịu, màu hồng xinh xắn trong chai 108ml nhỏ gọn – món quà vặt yêu thích của bé và cả nhà. Sản phẩm của PG Food, sản xuất tại Trung Sơn, Quảng Đông (Trung Quốc). Hình ảnh trên web chỉ mang tính minh họa.",
-    // Dịch từ nhãn gốc tiếng Anh. TODO: anh đối chiếu với nhãn phụ tiếng Việt / hồ sơ công bố.
+    // Dịch từ nhãn gốc tiếng Anh. TODO: đối chiếu với nhãn phụ tiếng Việt / hồ sơ công bố.
     ingredients:
       "Nước tinh khiết, siro bắp giàu fructose, sữa bột gầy (≥2,2%), đường trắng, sữa bột nguyên kem (≥0,2%), glucose, pectin, natri carboxymethyl cellulose, axit lactic, axit citric, sucralose, acesulfame kali, kali sorbat, màu tartrazine, màu sunset yellow, màu caramel, lợi khuẩn (Lactobacillus delbrueckii subsp. bulgaricus, Streptococcus salivarius subsp. thermophilus, Bifidobacterium animalis subsp. lactis), hương liệu thực phẩm. Dị ứng: có sữa và sản phẩm từ sữa (chứa lactose). Đạm ≥0,7 g/100 g. Giá trị dinh dưỡng trong 100 ml: năng lượng 48,8 kcal · đạm 0,7 g · chất béo 0,18 g (bão hòa 0,11 g) · carbohydrate 6,8 g (tổng đường 5,0 g) · natri 38 mg.",
     storage:
@@ -91,7 +91,7 @@ export const products: Product[] = [
     badge: "Mới",
     description:
       "Ollaa – “Milk everyday, little happy big love”: mỗi ngày một niềm vui nhỏ, một tình yêu lớn. Sữa chua uống lợi khuẩn hương dâu lên men 72 giờ, vị chua ngọt dịu, màu hồng xinh xắn trong chai 108ml nhỏ gọn – món quà vặt yêu thích của bé và cả nhà. Sản phẩm của PG Food, sản xuất tại Trung Sơn, Quảng Đông (Trung Quốc). Hình ảnh trên web chỉ mang tính minh họa.",
-    // Dịch từ nhãn gốc tiếng Anh. TODO: anh đối chiếu với nhãn phụ tiếng Việt / hồ sơ công bố.
+    // Dịch từ nhãn gốc tiếng Anh. TODO: đối chiếu với nhãn phụ tiếng Việt / hồ sơ công bố.
     ingredients:
       "Nước tinh khiết, siro bắp giàu fructose, sữa bột gầy (≥2,2%), đường trắng, sữa bột nguyên kem (≥0,2%), glucose, pectin, natri carboxymethyl cellulose, axit lactic, axit citric, sucralose, acesulfame kali, kali sorbat, màu tartrazine, màu sunset yellow, màu caramel, lợi khuẩn (Lactobacillus delbrueckii subsp. bulgaricus, Streptococcus salivarius subsp. thermophilus, Bifidobacterium animalis subsp. lactis), hương liệu thực phẩm. Dị ứng: có sữa và sản phẩm từ sữa (chứa lactose). Đạm ≥0,7 g/100 g. Giá trị dinh dưỡng trong 100 ml: năng lượng 48,8 kcal · đạm 0,7 g · chất béo 0,18 g (bão hòa 0,11 g) · carbohydrate 6,8 g (tổng đường 5,0 g) · natri 38 mg.",
     storage:
@@ -103,7 +103,7 @@ export const products: Product[] = [
     name: "Sữa chua uống lợi khuẩn Chun Yi Tian – Lốc 4 chai",
     category: "sua-chua-uong",
     size: "4 chai x 108ml",
-    retailPrice: 0, // TODO: anh điền giá bán lẻ (đơn vị: đồng, ví dụ 25000)
+    retailPrice: 0, // TODO: điền giá bán lẻ (đơn vị: đồng, ví dụ 25000)
     images: ["/products/chun-yi-tian-loc-4.jpg"],
     highlights: ["72 giờ lên men", "Bổ sung lợi khuẩn", "Vị chua ngọt dịu"],
     status: "available",

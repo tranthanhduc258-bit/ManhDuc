@@ -1,6 +1,6 @@
 /**
  * CHÍNH SÁCH – 4 trang con tại /chinh-sach/<slug>
- * Các chỗ có "TODO" là số liệu anh cần điền theo thực tế (phí ship, thời gian, ...).
+ * Các chỗ có "TODO" là số liệu cần điền theo thực tế (phí ship, thời gian, ...).
  */
 import type { Block } from "./articles";
 
@@ -27,13 +27,13 @@ export const policies: Policy[] = [
       { type: "h2", text: "Thời gian giao hàng" },
       {
         type: "p",
-        // TODO: anh sửa thời gian giao hàng thực tế
+        // TODO: sửa thời gian giao hàng thực tế
         text: "Sau khi đặt hàng, nhân viên PG Food sẽ gọi điện xác nhận đơn. Thời gian giao dự kiến được thông báo khi xác nhận, tùy theo khu vực nhận hàng.",
       },
       { type: "h2", text: "Phí giao hàng" },
       {
         type: "p",
-        // TODO: anh điền mức phí / điều kiện miễn phí giao hàng
+        // TODO: điền mức phí / điều kiện miễn phí giao hàng
         text: "Phí giao hàng (nếu có) được thông báo rõ khi nhân viên xác nhận đơn, trước khi giao hàng.",
       },
       { type: "h2", text: "Kiểm tra khi nhận hàng" },
@@ -64,7 +64,7 @@ export const policies: Policy[] = [
       { type: "h2", text: "Thời hạn báo đổi trả" },
       {
         type: "p",
-        // TODO: anh điền thời hạn thực tế (ví dụ 24 giờ, 48 giờ)
+        // TODO: điền thời hạn thực tế (ví dụ 24 giờ, 48 giờ)
         text: "Quý khách vui lòng liên hệ hotline/Zalo càng sớm càng tốt sau khi nhận hàng, kèm hình ảnh sản phẩm và mã đơn hàng để được hỗ trợ nhanh nhất.",
       },
       { type: "h2", text: "Không áp dụng đổi trả" },
