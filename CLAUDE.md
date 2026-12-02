@@ -19,3 +19,6 @@
 ## Bàn giao code cho khách (anh sẽ bàn giao toàn bộ code)
 - Chủ động giữ code sạch: không để ảnh/tài sản chưa rõ bản quyền (kể cả trong lịch sử git), không để email/thông tin cá nhân của người làm, chú thích trung tính, xóa code & CSS thừa.
 - Khi bàn giao: (1) đổi tên nhánh chính thành `main` và cập nhật Production Branch trên Vercel; (2) xóa hoặc viết lại file CLAUDE.md này (phần "Tiết kiệm hạn mức" là quy tắc nội bộ); (3) chuyển dự án Vercel + biến môi trường, Google Sheet/Apps Script sang tài khoản khách; (4) đặt EMAIL_TO thật trong Apps Script; (5) cập nhật README nếu có thay đổi.
+
+## Việc chờ làm (đã chốt, chưa làm)
+- Trang quản trị `/quan-tri` (cách 1): khách đăng nhập tài khoản + mật khẩu, tự thêm/sửa/ẩn/xóa sản phẩm, tải ảnh, quy cách, giá, hiển thị trang chủ. Lưu bằng kho dữ liệu + kho ảnh của Vercel. Chỉ làm khi anh yêu cầu.
