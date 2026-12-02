@@ -15,3 +15,7 @@
 - Đặt hàng: trang `/mua-hang` (không giỏ hàng, không thanh toán online) → `src/app/api/order` → `src/lib/orderDestination.ts` → Google Apps Script (`google-apps-script/Code.gs`) ghi Google Sheet + gửi Gmail. Biến môi trường trên Vercel: ORDER_DESTINATION, GOOGLE_SCRIPT_URL, GOOGLE_SCRIPT_SECRET.
 - Deploy: push nhánh `claude/pg-food-web-vercel-rists8` → Vercel tự build lên https://pg-food-gamma.vercel.app. Push = đưa lên web thật, nên khi anh yêu cầu "duyệt trước" thì chỉ commit, chưa push.
 - Không đưa số định danh cá nhân / ngày sinh lên web; không viết công dụng chữa bệnh.
+
+## Bàn giao code cho khách (anh sẽ bàn giao toàn bộ code)
+- Chủ động giữ code sạch: không để ảnh/tài sản chưa rõ bản quyền (kể cả trong lịch sử git), không để email/thông tin cá nhân của người làm, chú thích trung tính, xóa code & CSS thừa.
+- Khi bàn giao: (1) đổi tên nhánh chính thành `main` và cập nhật Production Branch trên Vercel; (2) xóa hoặc viết lại file CLAUDE.md này (phần "Tiết kiệm hạn mức" là quy tắc nội bộ); (3) chuyển dự án Vercel + biến môi trường, Google Sheet/Apps Script sang tài khoản khách; (4) đặt EMAIL_TO thật trong Apps Script; (5) cập nhật README nếu có thay đổi.
