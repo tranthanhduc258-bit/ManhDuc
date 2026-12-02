@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { CheckIcon, CloseIcon } from "@/components/Icons";
 import { Price } from "@/components/ui/Price";
 import { Curve } from "@/components/ui/Scenery";
+import { MilkBackground } from "@/components/ui/MilkBackground";
 import type { Product } from "@/data/products";
 
 /** Nền màu theo dòng sản phẩm: Ollaa hồng dâu, Chun Yi Tian đỏ kem */
@@ -34,7 +35,8 @@ export function ProductLines({ products }: { products: Product[] }) {
   }, [open]);
 
   return (
-    <section className="relative bg-gradient-to-b from-[var(--color-sky)] to-[#f5faff] py-16 md:py-24">
+    <section className="relative isolate overflow-hidden bg-gradient-to-b from-[var(--color-sky)] to-[#f5faff] py-16 md:py-24">
+      <MilkBackground variant="page" />
       <Curve position="top" color="#ffffff" />
       <div className="mx-auto max-w-6xl px-4">
         <div className="text-center">
