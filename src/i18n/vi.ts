@@ -43,7 +43,7 @@ export const vi = {
     title: "Sản phẩm",
     intro: "Chọn quy cách phù hợp với bạn:",
     sizes: [
-      { icon: "bottle", label: "Lốc nhỏ", text: "để dùng thử" },
+      { icon: "bottle", label: "Vỉ, lốc nhỏ", text: "để dùng thử" },
       { icon: "home", label: "Khay", text: "cho gia đình" },
       { icon: "store", label: "Thùng", text: "cho cửa hàng, đại lý" },
     ],

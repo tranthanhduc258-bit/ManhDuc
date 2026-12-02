@@ -45,7 +45,7 @@ export function ProductLines({ products }: { products: Product[] }) {
         <div className="text-center">
           <p className="eyebrow">Sản phẩm PG Food</p>
           <h2 className="section-title title-grad mt-1 text-2xl md:text-4xl">Sữa chua uống lợi khuẩn</h2>
-          <p className="mx-auto mt-3 max-w-xl font-semibold text-ink/70">Ollaa 4 hương vị và Chun Yi Tian – bấm vào sản phẩm để xem lớn hơn. Mỗi loại có lốc 4, khay 20 và thùng 80 chai.</p>
+          <p className="mx-auto mt-3 max-w-xl font-semibold text-ink/70">Ollaa 4 hương vị và Chun Yi Tian – bấm vào sản phẩm để xem lớn hơn. Ollaa bán theo vỉ 5 chai và thùng 80 chai.</p>
         </div>
         <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {products.map((p, i) => (

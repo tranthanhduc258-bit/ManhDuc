@@ -40,10 +40,9 @@ export const defaultProductInfo = {
     "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp. Ngon hơn khi uống lạnh. Lắc nhẹ trước khi dùng. Sau khi mở nắp nên dùng hết ngay. Xem hạn sử dụng in trên bao bì.",
 };
 
-/** ===== OLLAA – 4 hương vị, mỗi vị bán theo lốc 4 / khay 20 / thùng 80 chai 108ml ===== */
+/** ===== OLLAA – 4 hương vị, mỗi vị bán theo vỉ 5 chai / thùng 80 chai (chai 108ml) ===== */
 const ollaaPacks = [
-  { label: "Lốc 4 chai", size: "4 chai x 108ml", bottles: 4 },
-  { label: "Khay 20 chai", size: "20 chai x 108ml", bottles: 20 },
+  { label: "Vỉ 5 chai", size: "5 chai x 108ml", bottles: 5 },
   { label: "Thùng 80 chai", size: "80 chai x 108ml", bottles: 80 },
 ];
 // Dịch từ nhãn gốc tiếng Anh (giống nhau cho 4 vị). TODO: đối chiếu với nhãn phụ tiếng Việt / hồ sơ công bố.
@@ -57,7 +56,7 @@ function ollaa(slug: string, file: string, flavor: string, taste: string, theme:
     slug,
     name: `Sữa chua uống lợi khuẩn Ollaa ${flavor}`,
     category: "sua-chua-uong",
-    size: "Lốc 4 / Khay 20 / Thùng 80 chai x 108ml",
+    size: "Vỉ 5 chai / Thùng 80 chai x 108ml",
     packs: ollaaPacks,
     retailPrice: 0, // TODO: giá bán lẻ
     images: [`/products/ollaa-${file}.jpg`, `/products/ollaa-${file}-nhan.jpg`],
