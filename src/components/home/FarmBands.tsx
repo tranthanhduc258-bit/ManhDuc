@@ -1,17 +1,17 @@
 import Link from "next/link";
-import { MilkBackground } from "@/components/ui/MilkBackground";
+import Image from "next/image";
 import { about } from "@/data/about";
 
-/** "Về PG Food" trên nền trời nhạt có hiệp sĩ lợi khuẩn */
+/** "Về PG Food" trên nền ảnh trang trại bò sữa (như Titimilk) */
 export function AboutFarm() {
   return (
-    <section className="relative isolate overflow-hidden py-16 md:py-24">
-      <div aria-hidden className="absolute inset-0 -z-20 bg-gradient-to-b from-white via-[#eef7fe] to-white" />
-      <MilkBackground variant="page" />
-      <div className="mx-auto max-w-3xl px-4 text-center">
+    <section className="relative isolate overflow-hidden pt-16 md:pt-24">
+      <Image src="/scenes/dong-co-bo-sua.jpg" alt="" fill sizes="100vw" className="-z-20 object-cover object-[60%_center]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-white via-white/75 to-white/0" />
+      <div className="mx-auto max-w-3xl px-4 pb-72 text-center md:pb-96">
         <p className="eyebrow">Về chúng tôi</p>
         <h2 className="section-title title-grad mt-1 text-2xl md:text-4xl">Thương hiệu PG Food</h2>
-        <p className="mt-4 text-base font-semibold leading-relaxed text-ink/80 md:text-lg">{about.intro}</p>
+        <p className="mt-4 text-base font-semibold leading-relaxed text-ink/85 md:text-lg">{about.intro}</p>
         <Link href="/gioi-thieu" className="btn btn-blue btn-shine mt-6">Tìm hiểu thêm</Link>
       </div>
     </section>

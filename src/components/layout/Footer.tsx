@@ -41,7 +41,11 @@ export function Footer() {
           <Slogan className="mt-3 text-2xl" />
         </div>
       </div>
-      <div className="h-12 md:h-16" />
+      {/* dải đồng cỏ bò sữa (ảnh) */}
+      <div className="relative mt-10 h-60 md:h-80">
+        <Image src="/scenes/dong-co-bo-sua.jpg" alt="" fill sizes="100vw" className="object-cover object-[60%_92%]" />
+        <div aria-hidden className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#cfe8fb] to-transparent" />
+      </div>
       <div className="bg-pg-blue/90 text-white/85 backdrop-blur-sm">
         <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 text-sm md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
