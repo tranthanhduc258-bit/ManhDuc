@@ -130,7 +130,7 @@ products.push(
     name: "Bánh que phủ socola Thick-Cut (Qiaomannong) – 4 vị",
     category: "banh-quy",
     size: "Hộp 15g · thùng 12 x 20 hộp",
-    images: ["/products/banh-que-thick-cut.jpg"],
+    images: ["/products/banh-que-thick-cut.jpg", "/products/banh-que-thick-cut-sua.jpg", "/products/banh-que-thick-cut-matcha.jpg"],
     highlights: ["Vị sữa, dâu, cacao, matcha", "Que bánh phủ socola giòn", "Hạn dùng 12 tháng"],
     theme: "blue",
     featured: true,
