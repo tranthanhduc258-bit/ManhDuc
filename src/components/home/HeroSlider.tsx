@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { m } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
@@ -8,7 +9,6 @@ import { Curve } from "@/components/ui/Scenery";
 import { MilkBackground } from "@/components/ui/MilkBackground";
 import { Slogan } from "@/components/ui/Slogan";
 import { HeroVisual } from "./HeroVisual";
-import { OllaaShowcase } from "./OllaaShowcase";
 import { t } from "@/i18n";
 
 /**
@@ -53,8 +53,11 @@ export function HeroSlider({ cytImage, cytAlt }: { cytImage: string; cytAlt: str
           <Link href="/san-pham/ollaa-loc-4" className="btn btn-ghost text-lg">Xem sản phẩm</Link>
         </div>
       </div>
-      <div className="order-first mx-auto w-full max-w-[300px] md:order-none md:max-w-none">
-        <OllaaShowcase />
+      <div className="order-first mx-auto w-full max-w-[340px] md:order-none md:max-w-[480px]">
+        {/* Ảnh quảng cáo Ollaa giữ nguyên 100%, chỉ nổi lên khi rê chuột / chạm */}
+        <Link href="/san-pham/ollaa-loc-4" className="product-pop block overflow-hidden rounded-[2rem] ring-4 ring-white" aria-label="Xem sản phẩm Ollaa hương dâu">
+          <Image src="/products/ollaa-dau.jpg" alt="Sữa chua uống lợi khuẩn Ollaa hương dâu" width={1200} height={1200} priority sizes="(max-width: 768px) 340px, 480px" className="block h-auto w-full" />
+        </Link>
       </div>
     </div>,
     <div key="cyt" className="grid items-center gap-8 md:grid-cols-2 md:gap-10">

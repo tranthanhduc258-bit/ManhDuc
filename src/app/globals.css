@@ -332,13 +332,11 @@ body:has(input:focus, textarea:focus, select:focus) .mobile-contact-bar { displa
 .section-title { font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; }
 /* nền chấm bi nhẹ */
 .halftone { background-image: radial-gradient(rgba(11, 111, 184, 0.12) 1.4px, transparent 1.6px); background-size: 18px 18px; }
-@keyframes ingredient-bob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-10px) rotate(6deg); } }
-.ingredient-bob { animation: ingredient-bob 5s ease-in-out infinite; }
 @keyframes ollaa-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 .ollaa-float { animation: ollaa-float 4s ease-in-out infinite; }
 @keyframes cloud-drift { from { transform: translateX(-8%); } to { transform: translateX(8%); } }
 .cloud-drift { animation: cloud-drift 22s ease-in-out infinite alternate; }
-@media (prefers-reduced-motion: reduce) { .ingredient-bob, .ollaa-float, .cloud-drift { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .ollaa-float, .cloud-drift { animation: none !important; } }
 
 /* chữ thương hiệu nhún nhảy từng chữ */
 .bounce-letters span { display: inline-block; animation: letter-hop 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * 0.12s); }
@@ -349,3 +347,8 @@ body:has(input:focus, textarea:focus, select:focus) .mobile-contact-bar { displa
 @keyframes germ-bounce { 0%, 100% { transform: translateX(0) rotate(0deg); } 45% { transform: translateX(-10px) rotate(-8deg); } 55% { transform: translateX(6px) rotate(6deg); } }
 .germ-bounce { animation: germ-bounce 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @media (prefers-reduced-motion: reduce) { .germ-bounce { animation: none !important; } }
+
+/* Ảnh sản phẩm nổi lên khi rê chuột / chạm */
+.product-pop { box-shadow: 0 22px 44px -26px rgba(30, 58, 120, 0.55); transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s ease; }
+.product-pop:hover, .product-pop:focus-visible, .product-pop:active { transform: translateY(-12px) scale(1.04); box-shadow: 0 40px 70px -28px rgba(30, 58, 120, 0.6), 0 0 0 6px rgba(236, 79, 134, 0.18); }
+@media (prefers-reduced-motion: reduce) { .product-pop:hover, .product-pop:active { transform: none; } }
