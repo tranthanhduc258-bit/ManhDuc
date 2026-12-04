@@ -6,11 +6,11 @@ import Image from "next/image";
  * nên vị trí bò tính theo % ảnh luôn khớp với nền ở mọi khổ màn hình.
  */
 const cows = [
-  { k: "den", left: 7.3, bottom: 8.2, h: 13.5, ar: 359 / 257, dur: 7, delay: -1 },
-  { k: "vang", left: 20.5, bottom: 8.0, h: 17.3, ar: 420 / 306, dur: 9, delay: -4 },
-  { k: "nau-nho", left: 34.9, bottom: 10.6, h: 9.9, ar: 362 / 223, dur: 6, delay: -2.5 },
-  { k: "loang", left: 67.2, bottom: 8.1, h: 13.5, ar: 387 / 257, dur: 8, delay: -6 },
-  { k: "nau", left: 81.6, bottom: 7.2, h: 17.0, ar: 394 / 299, dur: 10, delay: -3 },
+  { k: "den", left: 7.3, bottom: 8.2, h: 13.5, ar: 359 / 257, dur: 14, delay: -2 },
+  { k: "vang", left: 20.5, bottom: 8.0, h: 17.3, ar: 420 / 306, dur: 17, delay: -9 },
+  { k: "nau-nho", left: 34.9, bottom: 10.6, h: 9.9, ar: 362 / 223, dur: 13, delay: -5 },
+  { k: "loang", left: 67.2, bottom: 8.1, h: 13.5, ar: 387 / 257, dur: 16, delay: -12 },
+  { k: "nau", left: 81.6, bottom: 7.2, h: 17.0, ar: 394 / 299, dur: 18, delay: -4 },
 ];
 
 export function GrazingCows() {
