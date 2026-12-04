@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon, BacteriaIcon } from "@/components/Icons";
 import { PageHero } from "@/components/ui/PageHero";
@@ -25,7 +26,14 @@ export default function KnowledgePage() {
               <Reveal delay={i * 0.1} className="h-full">
                 <Link href={`/kien-thuc/${a.slug}`} className="product-card group flex h-full flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-pg-green/15">
                   <div className="relative grid h-36 place-items-center overflow-hidden bg-gradient-to-br from-pg-green/15 via-cream to-pg-gold/15">
-                    <BacteriaIcon width={64} height={64} className="product-img text-pg-green/60" />
+                    {a.cover ? (
+                      <>
+                        <Image src={a.cover} alt="" fill sizes="(max-width: 768px) 92vw, 380px" className="product-img object-cover" />
+                        <span aria-hidden className="absolute grid h-12 w-12 place-items-center rounded-full bg-white/90 text-pg-red shadow-lg">▶</span>
+                      </>
+                    ) : (
+                      <BacteriaIcon width={64} height={64} className="product-img text-pg-green/60" />
+                    )}
                     <span className="absolute left-4 top-4 rounded-full bg-white px-3 py-1 text-xs font-bold text-pg-green">{a.tag}</span>
                   </div>
                   <div className="flex flex-1 flex-col p-5">

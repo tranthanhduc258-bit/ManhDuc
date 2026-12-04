@@ -6,7 +6,8 @@
 export type Block =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
-  | { type: "ul"; items: string[] };
+  | { type: "ul"; items: string[] }
+  | { type: "video"; src: string; poster?: string; caption?: string };
 
 export type Article = {
   slug: string;
@@ -15,10 +16,44 @@ export type Article = {
   date: string; // YYYY-MM-DD
   readMinutes: number;
   tag: string;
+  /** Ảnh bìa thẻ bài viết (tùy chọn) */
+  cover?: string;
   content: Block[];
 };
 
 export const articles: Article[] = [
+  {
+    slug: "day-chuyen-san-xuat-san-pham",
+    title: "Dây chuyền sản xuất sản phẩm",
+    excerpt:
+      "Cùng xem quy trình sản xuất sữa chua uống trên dây chuyền tự động: chiết rót, đóng nắp, dán nhãn, đóng gói và xuất kho.",
+    date: "2026-12-04",
+    readMinutes: 1,
+    tag: "Video",
+    cover: "/videos/day-chuyen-san-xuat.jpg",
+    content: [
+      {
+        type: "p",
+        text: "Sản phẩm PG Food phân phối được sản xuất trên dây chuyền hiện đại, khép kín. Video dưới đây ghi lại các công đoạn chính tại nhà máy.",
+      },
+      {
+        type: "video",
+        src: "/videos/day-chuyen-san-xuat.mp4",
+        poster: "/videos/day-chuyen-san-xuat.jpg",
+        caption: "Dây chuyền chiết rót, đóng gói và xuất kho sữa chua uống.",
+      },
+      { type: "h2", text: "Các công đoạn trong video" },
+      {
+        type: "ul",
+        items: [
+          "Chiết rót tự động: sữa chua uống được rót vào từng chai trên hệ thống máy bằng thép không gỉ.",
+          "Đóng nắp, dán màng: chai được đóng nắp, dán màng niêm phong ngay sau khi chiết rót.",
+          "Đóng gói: công nhân kiểm tra và xếp chai thành lốc, vỉ trước khi cho vào thùng.",
+          "Xuất kho: hàng được xếp pallet và vận chuyển bằng xe nâng lên xe tải, sẵn sàng giao đến đại lý và khách hàng.",
+        ],
+      },
+    ],
+  },
   {
     slug: "loi-khuan-la-gi",
     title: "Lợi khuẩn là gì?",
