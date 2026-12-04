@@ -20,7 +20,7 @@ const valueIcons = [ShieldIcon, SparkIcon, UsersIcon];
 export default function AboutPage() {
   return (
     <>
-      <PageHero kicker="Về chúng tôi" title={<>Phạm Group & <span className="text-pg-gold-dark">PG Food</span></>} intro={about.intro} crumbs={[{ label: "Giới thiệu" }]} accent="blue" />
+      <PageHero kicker="Về chúng tôi" title="Phạm Group" intro={about.intro} crumbs={[{ label: "Giới thiệu" }]} accent="blue" />
 
       <section className="mx-auto grid max-w-6xl gap-5 px-4 pt-4 md:grid-cols-2">
         {[about.mission, about.vision].map((b, i) => (
