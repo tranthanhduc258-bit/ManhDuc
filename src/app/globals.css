@@ -329,3 +329,11 @@ body:has(input:focus, textarea:focus, select:focus) .mobile-contact-bar { displa
 .product-pop:hover, .product-pop:focus-visible, .product-pop:active { transform: translateY(-12px) scale(1.04); box-shadow: 0 40px 70px -28px rgba(30, 58, 120, 0.6), 0 0 0 6px rgba(236, 79, 134, 0.18); }
 @media (prefers-reduced-motion: reduce) { .product-pop:hover, .product-pop:active { transform: none; } }
 
+
+/* Bò gặm cỏ: ngẩng đầu ↔ cúi đầu (đổi khung hình mềm), mỗi con một nhịp */
+.cow-up, .cow-down { animation: var(--dur, 8s) ease-in-out var(--delay, 0s) infinite; }
+.cow-up { animation-name: cow-up; }
+.cow-down { animation-name: cow-down; }
+@keyframes cow-up { 0%, 30% { opacity: 1; } 36%, 88% { opacity: 0; } 94%, 100% { opacity: 1; } }
+@keyframes cow-down { 0%, 30% { opacity: 0; } 36%, 88% { opacity: 1; } 94%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cow-up, .cow-down { animation: none !important; } .cow-down { opacity: 0; } }
