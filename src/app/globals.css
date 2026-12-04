@@ -61,7 +61,7 @@ h1, h2, h3, h4 { color: var(--color-pg-blue); letter-spacing: -0.01em; }
 .neon-border-gold:hover { box-shadow: 0 0 8px rgba(242, 180, 16, 0.75), 0 0 22px rgba(242, 180, 16, 0.45), inset 0 0 10px rgba(242, 180, 16, 0.3); }
 /* Slogan Plan Growth: chữ sáng – nét (màu sáng trên, đậm dưới), viền sáng mảnh,
    vệt nắng quét qua từng chữ mỗi 5s, sao lấp lánh; bấm vào → từng chữ nảy lên */
-.sun-slogan { position: relative; display: inline-block; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; background: none; border: 0; padding: 0; font: inherit; line-height: inherit; letter-spacing: inherit; touch-action: manipulation; }
+.sun-slogan { position: relative; display: inline-block; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; background: none; border: 0; padding: 0; font: inherit; font-family: var(--font-display), var(--font-be-vietnam), sans-serif; font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; touch-action: manipulation; }
 .sun-slogan:focus-visible { outline: 3px solid var(--color-pg-gold); outline-offset: 6px; border-radius: 12px; }
 .sun-slogan .chw { display: inline-block; }
 .sun-slogan .ch { --c1: #5cc261; --c2: #2f8a34; color: var(--c2); display: inline-block; filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.95)) drop-shadow(0 0 10px rgba(255, 232, 150, 0.55)); }
