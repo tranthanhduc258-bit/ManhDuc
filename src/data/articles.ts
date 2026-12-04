@@ -110,7 +110,7 @@ export const articles: Article[] = [
       { type: "h2", text: "Vì sao thời gian lên men lại quan trọng?" },
       {
         type: "p",
-        text: "Thời gian và nhiệt độ lên men ảnh hưởng trực tiếp đến hương vị và độ sánh của sản phẩm. Lên men chậm và đủ lâu giúp hương vị tròn hơn, vị chua dịu hơn, không gắt. Sữa chua uống Chun Yi Tian được lên men trong 72 giờ, cho vị chua ngọt cân bằng và hậu vị thanh mát.",
+        text: "Thời gian và nhiệt độ lên men ảnh hưởng trực tiếp đến hương vị và độ sánh của sản phẩm. Lên men chậm và đủ lâu giúp hương vị tròn hơn, vị chua dịu hơn, không gắt. Sữa chua uống Ollaa được lên men trong 72 giờ, cho vị chua ngọt cân bằng và hậu vị thanh mát.",
       },
       { type: "h2", text: "Nên chọn loại nào?" },
       {

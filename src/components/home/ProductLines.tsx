@@ -11,7 +11,7 @@ import { MilkBackground } from "@/components/ui/MilkBackground";
 import type { Product } from "@/data/products";
 import { categories } from "@/data/categories";
 
-/** Nền màu theo dòng sản phẩm: Ollaa hồng dâu, Chun Yi Tian đỏ kem */
+/** Nền màu theo dòng sản phẩm: mỗi sản phẩm một tông màu riêng */
 const blob = {
   pink: "from-[#ffd3e2] via-[#ffe6ef] to-[#fff5f9]",
   red: "from-[#ffe1c7] via-[#fff0e3] to-[#fffaf4]",

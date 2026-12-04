@@ -15,7 +15,7 @@ export type Product = {
   highlights: string[];
   status: "available" | "coming-soon";
   featured?: boolean;
-  /** Màu chủ đạo của dòng sản phẩm trên web: "pink" (Ollaa) | "red" (Chun Yi Tian) */
+  /** Màu chủ đạo của dòng sản phẩm trên web: tông màu nền thẻ sản phẩm */
   theme?: "pink" | "red" | "green" | "purple" | "yellow" | "blue" | "brown";
   /** Nhãn nổi bật trên thẻ, ví dụ "Mới" */
   badge?: string;
@@ -29,15 +29,14 @@ export type Product = {
   declarationImages?: string[];
 };
 
-/** Nội dung chung cho dòng Chun Yi Tian (dùng khi sản phẩm không khai báo riêng) */
+/** Nội dung mặc định cho trang chi tiết khi sản phẩm không khai báo riêng */
 export const defaultProductInfo = {
   description:
-    "Sữa chua uống lợi khuẩn Chun Yi Tian được lên men suốt 72 giờ, cho vị chua ngọt dịu, thanh mát và dễ uống. Chai nhỏ 108ml vừa vặn cho một lần thưởng thức – phù hợp để mang theo đi học, đi làm hay dùng cùng cả gia đình mỗi ngày.",
-  // TODO: điền đúng thành phần theo nhãn phụ / hồ sơ công bố sản phẩm
+    "Thông tin chi tiết về sản phẩm đang được cập nhật. Vui lòng liên hệ hotline hoặc Zalo để được tư vấn.",
   ingredients:
     "Thành phần chi tiết được ghi trên nhãn phụ tiếng Việt của sản phẩm. Thông tin đang được cập nhật trên website.",
   storage:
-    "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp. Ngon hơn khi uống lạnh. Lắc nhẹ trước khi dùng. Sau khi mở nắp nên dùng hết ngay. Xem hạn sử dụng in trên bao bì.",
+    "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp. Xem hạn sử dụng in trên bao bì.",
 };
 
 /** ===== OLLAA – 4 hương vị, mỗi vị bán theo vỉ 5 chai / thùng 80 chai (chai 108ml) ===== */
@@ -79,42 +78,6 @@ const ollaaFlavors: Product[] = [
 
 export const products: Product[] = [
   ...ollaaFlavors,
-  {
-    slug: "chun-yi-tian-loc-4",
-    theme: "red",
-    name: "Sữa chua uống lợi khuẩn Chun Yi Tian – Lốc 4 chai",
-    category: "sua-chua-uong",
-    size: "4 chai x 108ml",
-    retailPrice: 0, // TODO: điền giá bán lẻ (đơn vị: đồng, ví dụ 25000)
-    images: ["/products/chun-yi-tian-loc-4.jpg"],
-    highlights: ["72 giờ lên men", "Bổ sung lợi khuẩn", "Vị chua ngọt dịu"],
-    status: "available",
-    featured: true,
-  },
-  {
-    slug: "chun-yi-tian-khay-20",
-    theme: "red",
-    name: "Sữa chua uống lợi khuẩn Chun Yi Tian – Khay 20 chai",
-    category: "sua-chua-uong",
-    size: "20 chai x 108ml",
-    retailPrice: 0, // TODO
-    images: ["/products/chun-yi-tian-khay-20.jpg"],
-    highlights: ["72 giờ lên men", "Bổ sung lợi khuẩn", "Tiện cho gia đình"],
-    status: "available",
-    featured: true,
-  },
-  {
-    slug: "chun-yi-tian-thung-80",
-    theme: "red",
-    name: "Sữa chua uống lợi khuẩn Chun Yi Tian – Thùng 80 chai",
-    category: "sua-chua-uong",
-    size: "80 chai x 108ml",
-    retailPrice: 0, // TODO
-    images: ["/products/chun-yi-tian-thung-80.jpg"],
-    highlights: ["72 giờ lên men", "Bổ sung lợi khuẩn", "Tiết kiệm nhất"],
-    status: "available",
-    featured: true,
-  },
 ];
 
 /** ===== BÁNH KẸO & ĐỒ ĂN VẶT – thông tin đọc từ ảnh bao bì; TODO: đối chiếu nhãn phụ tiếng Việt, điền giá ===== */

@@ -33,10 +33,6 @@ export const vi = {
     retailPrice: "Giá bán lẻ",
   },
   home: {
-    heroKicker: "Sữa chua uống lợi khuẩn",
-    heroTitle: "Thơm ngon mỗi ngày cùng PG Food",
-    heroText:
-      "Sữa chua uống Chun Yi Tian lên men 72 giờ – vị chua ngọt dịu, mát lành cho cả gia đình. Giao hàng tận nơi, chính sách tốt cho đại lý.",
     featured: "Sản phẩm nổi bật",
   },
   products: {
