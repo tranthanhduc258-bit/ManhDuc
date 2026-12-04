@@ -1,7 +1,7 @@
 /** Nội dung trang Giới thiệu */
 export const about = {
   intro:
-    "PG Food là thương hiệu thực phẩm của Công ty TNHH Tập đoàn Phạm Group, có trụ sở tại Hải Ninh, Quảng Ninh. Chúng tôi lựa chọn và phân phối những sản phẩm sữa lên men thơm ngon, chất lượng, giá hợp lý đến tận tay các gia đình Việt và hệ thống đại lý trên toàn quốc.",
+    "PG Food là thương hiệu thực phẩm của Công ty TNHH Tập đoàn Phạm Group, có trụ sở tại Hải Ninh, Quảng Ninh. Chúng tôi lựa chọn và phân phối những sản phẩm sữa, đồ uống, bánh kẹo, gia vị, mỳ sốt cao cấp từ các nước trên thế giới với chất lượng và giá cả phù hợp với mọi gia đình Việt Nam.",
   mission: {
     title: "Sứ mệnh",
     text: "Mang đến những sản phẩm thực phẩm lành, thơm ngon, nguồn gốc rõ ràng – để mỗi gia đình có thêm lựa chọn tốt cho bữa ăn hằng ngày.",
