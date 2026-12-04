@@ -19,7 +19,7 @@ export default function DealerPage() {
       <PageHero
         kicker="Hợp tác cùng PG Food"
         title={<>Trở thành <span className="text-pg-gold-dark">Đại lý & Nhà phân phối</span></>}
-        intro="Cùng PG Food mang sữa chua uống lợi khuẩn đến mọi gia đình. Chính sách rõ ràng, hỗ trợ tận tình, đồng hành lâu dài."
+        intro="Cùng PG Food mang những thương hiệu thực phẩm tốt nhất đến mọi gia đình. Chính sách rõ ràng, hỗ trợ tận tình, đồng hành lâu dài."
         crumbs={[{ label: "Đại lý & NPP" }]}
         accent="gold"
       />
