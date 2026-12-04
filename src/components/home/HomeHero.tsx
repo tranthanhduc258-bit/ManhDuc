@@ -10,7 +10,7 @@ export function HomeHero() {
   return (
     <section className="relative isolate overflow-hidden pb-40 pt-6 md:pb-52 md:pt-10">
       <h1 className="sr-only">PG Food – Công ty TNHH Tập đoàn Phạm Group</h1>
-      <Image src="/scenes/banner-dong-co.jpg" alt="" fill priority sizes="100vw" className="-z-20 object-cover object-[center_bottom]" />
+      <Image src="/scenes/banner-dong-co-2.jpg" alt="" fill priority sizes="100vw" className="-z-20 object-cover object-[center_bottom]" />
       {/* lớp trắng mờ giúp chữ dễ đọc */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_25%_45%,rgba(255,255,255,.88),rgba(255,255,255,.55)_40%,rgba(255,255,255,0)_70%)] max-md:bg-[linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.5)_60%,rgba(255,255,255,0))]" />
       <div className="mx-auto max-w-3xl px-4 md:py-6">
