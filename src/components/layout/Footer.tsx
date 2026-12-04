@@ -42,11 +42,13 @@ export function Footer() {
         </div>
       </div>
       {/* dải đồng cỏ bò sữa (ảnh) */}
-      <div className="relative mt-10 h-60 md:h-80">
-        <Image src="/scenes/chan-trang-dong-co.jpg" alt="" fill sizes="100vw" className="object-cover object-[55%_80%]" />
-        <div aria-hidden className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#cfe8fb] to-transparent" />
+      {/* chiều cao tăng theo bề ngang màn hình để luôn thấy trọn con bò; mờ dần vào khối xanh bên dưới */}
+      <div className="relative mt-10 h-64 sm:h-[34vw] md:h-[30vw] xl:h-[460px]">
+        <Image src="/scenes/chan-trang-dong-co.jpg" alt="" fill sizes="100vw" className="object-cover object-[55%_100%]" />
+        <div aria-hidden className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#cfe8fb] to-transparent" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-b from-transparent via-[#1e3a78]/60 to-[#1e3a78] md:h-16" />
       </div>
-      <div className="bg-pg-blue/90 text-white/85 backdrop-blur-sm">
+      <div className="bg-pg-blue text-white/85">
         <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 text-sm md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <p className="font-extrabold uppercase tracking-wide text-white">{site.companyName}</p>
