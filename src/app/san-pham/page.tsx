@@ -6,8 +6,8 @@ import { pageMeta } from "@/lib/seo";
 import { t } from "@/i18n";
 
 export const metadata: Metadata = pageMeta({
-  title: "Sản phẩm – Sữa chua uống lợi khuẩn Chun Yi Tian",
-  description: "Sữa chua uống lợi khuẩn Chun Yi Tian lên men 72 giờ: lốc 4 chai, khay 20 chai, thùng 80 chai. Đặt online, giao hàng tận nơi.",
+  title: "Sản phẩm – Thực phẩm, đồ uống, bánh kẹo",
+  description: "Sản phẩm PG Food theo ngành hàng: sữa chua uống, bánh quy, kẹo & socola, kẹo cao su, mì & đồ ăn vặt. Đặt online, giao hàng tận nơi.",
   path: "/san-pham",
 });
 

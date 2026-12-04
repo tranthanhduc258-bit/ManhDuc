@@ -7,7 +7,7 @@ import { t } from "@/i18n";
 
 export const metadata: Metadata = pageMeta({
   title: t.order.title,
-  description: "Đặt mua sữa chua uống lợi khuẩn Chun Yi Tian: chọn sản phẩm, để lại thông tin, PG Food gọi xác nhận và giao tận nơi. Không cần thanh toán trước.",
+  description: "Đặt mua sản phẩm PG Food: chọn sản phẩm, để lại thông tin, nhân viên gọi xác nhận và giao tận nơi. Không cần thanh toán trước.",
   path: "/mua-hang",
 });
 

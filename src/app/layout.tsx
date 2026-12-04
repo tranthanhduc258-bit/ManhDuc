@@ -24,11 +24,11 @@ const script = Pacifico({ subsets: ["latin", "vietnamese"], weight: "400", varia
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "PG Food – Sữa chua uống lợi khuẩn Chun Yi Tian | Phạm Group",
+    default: "PG Food – Phân phối thực phẩm, đồ uống, bánh kẹo | Phạm Group",
     template: "%s | PG Food",
   },
   description:
-    "PG Food – thương hiệu của Công ty TNHH Tập đoàn Phạm Group. Sữa chua uống lợi khuẩn Chun Yi Tian lên men 72 giờ, giao hàng tận nơi, tuyển đại lý & nhà phân phối toàn quốc.",
+    "PG Food – thương hiệu của Công ty TNHH Tập đoàn Phạm Group. Phân phối sữa, đồ uống, bánh kẹo, gia vị, mỳ sốt cao cấp từ các nước trên thế giới; giao hàng tận nơi, tuyển đại lý & nhà phân phối toàn quốc.",
   applicationName: "PG Food",
   openGraph: {
     type: "website",

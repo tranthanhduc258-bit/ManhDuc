@@ -66,7 +66,6 @@ export const productLd = (p: Product) => ({
   image: p.images.map((i) => `${siteUrl}${i}`),
   description: p.description || p.highlights.join(", "),
   sku: p.slug,
-  brand: { "@type": "Brand", name: "Chun Yi Tian" },
   ...(p.retailPrice > 0
     ? {
         offers: {

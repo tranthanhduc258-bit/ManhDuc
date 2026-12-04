@@ -9,7 +9,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: "Đại lý & Nhà phân phối",
-  description: "Tuyển đại lý, nhà phân phối sữa chua uống lợi khuẩn Chun Yi Tian toàn quốc. Chính sách chiết khấu riêng, hỗ trợ giao hàng và bán hàng. Đăng ký ngay.",
+  description: "Tuyển đại lý, nhà phân phối thực phẩm, đồ uống, bánh kẹo PG Food toàn quốc. Chính sách chiết khấu riêng, hỗ trợ giao hàng và bán hàng. Đăng ký ngay.",
   path: "/dai-ly",
 });
 
