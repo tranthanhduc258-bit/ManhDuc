@@ -17,7 +17,7 @@ npm run build      # kiểm tra trước khi đưa lên
 
 | File | Nội dung |
 |---|---|
-| `site.ts` | Tên công ty, MST, địa chỉ, hotline, email, tài khoản ngân hàng, logo Bộ Công Thương, ảnh giấy phép, bật/tắt vệt sáng con trỏ |
+| `site.ts` | Tên công ty, MST, địa chỉ, hotline, email, tài khoản ngân hàng, logo Bộ Công Thương, bật/tắt vệt sáng con trỏ |
 | `products.ts` | **Sản phẩm & giá** |
 | `categories.ts` | Danh mục sản phẩm |
 | `articles.ts` | Bài viết Kiến thức |
@@ -39,9 +39,8 @@ Mở `src/data/products.ts`, đổi `retailPrice: 0` thành giá (đơn vị đ�
    Sản phẩm `available` tự xuất hiện trong danh sách tích chọn ở trang Liên hệ mua hàng.
 4. Muốn tab Thành phần / Giấy công bố riêng: thêm `ingredients`, `declarationImages: ["/cong-bo/abc.jpg"]`.
 
-### Ảnh giấy phép kinh doanh, logo Bộ Công Thương
-Chép ảnh vào `public/`, rồi khai báo trong `site.ts` (`businessLicenseImage`, `bctNotified`).
-⚠️ Ảnh giấy phép nên **che số định danh cá nhân và ngày sinh** trước khi đưa lên.
+### Logo Bộ Công Thương
+Chép ảnh vào `public/`, rồi khai báo trong `site.ts` (`bctNotified`).
 
 ## Nơi nhận đơn
 
@@ -82,4 +81,4 @@ Tùy chọn thêm: báo qua Telegram (`TELEGRAM_*`) hoặc email qua Resend (`EM
 - [ ] Thời gian, phí giao hàng; thời hạn đổi trả
 - [ ] Thông tin tài khoản ngân hàng (nếu muốn hiện)
 - [ ] Cài Google Sheet + Gmail theo HUONG-DAN-GOOGLE-SHEET.md
-- [ ] Ảnh giấy phép kinh doanh (đã che thông tin cá nhân), logo Bộ Công Thương khi có
+- [ ] Logo Bộ Công Thương khi có
