@@ -36,9 +36,6 @@ export default async function ArticlePage({ params }: Props) {
       <article className="mx-auto max-w-3xl px-4 pt-2">
         <p className="mb-6 text-lg font-medium leading-relaxed text-pg-blue/90">{a.excerpt}</p>
         <Blocks blocks={a.content} />
-        <p className="mt-8 rounded-2xl bg-pg-green/10 px-5 py-4 text-sm text-ink/75">
-          Thông tin trong bài mang tính tham khảo. Sản phẩm không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.
-        </p>
       </article>
       <section className="mx-auto mt-12 max-w-3xl px-4">
         <h2 className="title-grad text-xl font-extrabold">Bài viết liên quan</h2>
