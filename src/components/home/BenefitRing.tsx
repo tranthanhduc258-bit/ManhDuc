@@ -73,7 +73,7 @@ export function BenefitRing() {
         >
           <div className="relative">
             <div aria-hidden className="absolute inset-[8%] rounded-full bg-[radial-gradient(circle,#fde7ef,rgba(253,231,239,0)_70%)]" />
-            <Image src="/products/hai-be.png" alt="Hai bé vui vẻ cùng PG Food" width={900} height={507} className="ollaa-float relative h-auto w-full" sizes="(max-width: 768px) 90vw, 440px" />
+            <Image src="/products/hai-be-trong.png" alt="Hai bé vui vẻ cùng PG Food" width={900} height={483} className="ollaa-float relative h-auto w-full" sizes="(max-width: 768px) 90vw, 440px" />
           </div>
         </m.div>
         <div className="order-3 grid grid-cols-2 gap-6 md:grid-cols-1 md:gap-12">
