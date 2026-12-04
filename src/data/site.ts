@@ -34,8 +34,6 @@ export const site = {
     url: "", // TODO: đường dẫn hồ sơ trên online.gov.vn
   },
 
-  /** Ảnh giấy chứng nhận ĐKDN ở trang Giới thiệu – để trống thì hiện ô chờ ảnh */
-  businessLicenseImage: "", // ví dụ: "/giay-phep-kinh-doanh.jpg" (nhớ che số định danh cá nhân, ngày sinh)
 
   /** Bật/tắt hiệu ứng */
   features: {

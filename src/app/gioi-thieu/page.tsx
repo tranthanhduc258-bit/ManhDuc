@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ShieldIcon, SparkIcon, UsersIcon } from "@/components/Icons";
 import { PageHero } from "@/components/ui/PageHero";
@@ -66,7 +65,7 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <section className="mx-auto mt-14 grid max-w-6xl items-start gap-8 px-4 md:grid-cols-2">
+      <section className="mx-auto mt-14 max-w-3xl px-4">
         <div>
           <h2 className="title-grad text-2xl font-extrabold md:text-3xl">Thông tin doanh nghiệp</h2>
           <dl className="mt-5 space-y-3 text-[15px]">
@@ -86,20 +85,6 @@ export default function AboutPage() {
           </dl>
           <Link href="/lien-he" className="btn btn-blue btn-shine mt-6">Liên hệ với chúng tôi</Link>
         </div>
-        <figure>
-          {site.businessLicenseImage ? (
-            <Image src={site.businessLicenseImage} alt="Giấy chứng nhận đăng ký doanh nghiệp" width={800} height={1100} className="h-auto w-full rounded-3xl ring-1 ring-pg-blue/10" />
-          ) : (
-            <div className="grid aspect-[3/4] place-items-center rounded-3xl border-2 border-dashed border-pg-blue/20 bg-cream p-6 text-center text-ink/70">
-              <div>
-                <ShieldIcon width={40} height={40} className="mx-auto text-pg-blue/40" />
-                <p className="mt-3 font-semibold text-pg-blue/70">Ảnh Giấy chứng nhận đăng ký doanh nghiệp</p>
-                <p className="mt-1 text-sm">Đang cập nhật</p>
-              </div>
-            </div>
-          )}
-          <figcaption className="mt-2 text-center text-sm text-ink/70">Giấy chứng nhận ĐKDN – MSDN {site.taxCode}</figcaption>
-        </figure>
       </section>
     </>
   );
