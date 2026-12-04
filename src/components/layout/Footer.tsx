@@ -43,7 +43,7 @@ export function Footer() {
       </div>
       {/* dải đồng cỏ bò sữa (ảnh) */}
       <div className="relative mt-10 h-60 md:h-80">
-        <Image src="/scenes/dong-co-bo-sua.jpg" alt="" fill sizes="100vw" className="object-cover object-[60%_92%]" />
+        <Image src="/scenes/chan-trang-dong-co.jpg" alt="" fill sizes="100vw" className="object-cover object-[55%_80%]" />
         <div aria-hidden className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#cfe8fb] to-transparent" />
       </div>
       <div className="bg-pg-blue/90 text-white/85 backdrop-blur-sm">
