@@ -101,6 +101,8 @@ h1, h2, h3, h4 { color: var(--color-pg-blue); letter-spacing: -0.01em; }
     background-repeat: no-repeat;
     -webkit-background-clip: text; background-clip: text;
     -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    /* chừa chỗ cho dấu tiếng Việt chồng (Ỗ, Ể…) – nền chữ không cắt mất phần dấu */
+    padding-top: 0.22em; margin-top: -0.22em; padding-bottom: 0.08em; margin-bottom: -0.08em;
   }
   .title-grad.is-visible { animation: title-sweep 1.3s 0.15s ease-out both; }
 }
