@@ -330,12 +330,13 @@ body:has(input:focus, textarea:focus, select:focus) .mobile-contact-bar { displa
 @media (prefers-reduced-motion: reduce) { .product-pop:hover, .product-pop:active { transform: none; } }
 
 
-/* Bò gặm cỏ: chuyển rất chậm, mềm giữa ngẩng đầu ↔ cúi đầu (khoảng 2–3 giây), kèm nhịp thở nhẹ; mỗi con một nhịp */
+/* Bò gặm cỏ: đổi tư thế nhanh, gọn (tránh dư ảnh) nhưng thưa; nhịp thở nhẹ; mỗi con một nhịp */
 .cow { animation: cow-breathe 5s ease-in-out var(--delay, 0s) infinite; transform-origin: 50% 100%; }
 @keyframes cow-breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.012); } }
 .cow-up, .cow-down { animation: var(--dur, 14s) cubic-bezier(0.45, 0, 0.55, 1) var(--delay, 0s) infinite; will-change: opacity; }
 .cow-up { animation-name: cow-up; }
 .cow-down { animation-name: cow-down; }
-@keyframes cow-up { 0%, 30% { opacity: 1; } 48%, 80% { opacity: 0; } 96%, 100% { opacity: 1; } }
-@keyframes cow-down { 0%, 30% { opacity: 0; } 48%, 80% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes cow-up { 0%, 40% { opacity: 1; } 42.5%, 85% { opacity: 0; } 87.5%, 100% { opacity: 1; } }
+@keyframes cow-down { 0%, 40% { opacity: 0; } 42.5%, 85% { opacity: 1; } 87.5%, 100% { opacity: 0; } }
+.cow-shadow { position: absolute; left: 12%; right: 8%; bottom: -3%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(30, 80, 20, 0.35), rgba(30, 80, 20, 0)); }
 @media (prefers-reduced-motion: reduce) { .cow, .cow-up, .cow-down { animation: none !important; } .cow-down { opacity: 0; } }

@@ -8,7 +8,7 @@ import { site } from "@/data/site";
 /** Banner trang chủ: ảnh nền trời xanh – đồi cỏ có bò sữa hoạt hình, giới thiệu công ty */
 export function HomeHero() {
   return (
-    <section className="relative isolate overflow-hidden pb-40 pt-6 md:pb-52 md:pt-10">
+    <section className="relative isolate overflow-hidden pb-52 pt-6 md:pb-52 md:pt-10">
       <h1 className="sr-only">PG Food – Công ty TNHH Tập đoàn Phạm Group</h1>
       <GrazingCows />
       {/* lớp trắng mờ giúp chữ dễ đọc */}
