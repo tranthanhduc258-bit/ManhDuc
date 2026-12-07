@@ -17,7 +17,10 @@ export const site = {
   email: "phamthanhtungxnk2015@gmail.com",
   representative: "Ông Phạm Thanh Tùng – Giám đốc",
   /** Tìm kiếm dùng cho bản đồ Google Maps nhúng ở trang Liên hệ */
-  mapQuery: "Hải Ninh, Quảng Ninh, Việt Nam",
+  /** Bản đồ văn phòng Hà Nội (557 Nguyễn Văn Cừ): mã nhúng chính thức của Google Maps + link chỉ đường */
+  mapEmbed:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1861.6!2d105.8852833!3d21.0519596!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135a9828983d6d1%3A0xf613ee8c2cd83452!2zNTU3IMSQLiBOZ3V54buFbiBWxINuIEPhu6s!5e0!3m2!1svi!2s!4v1733000000000!5m2!1svi!2s",
+  mapUrl: "https://www.google.com/maps/place/557+%C4%90.+Nguy%E1%BB%85n+V%C4%83n+C%E1%BB%AB,+B%E1%BB%93+%C4%90%E1%BB%81,+H%C3%A0+N%E1%BB%99i/@21.0519596,105.8852833,17z",
   logo: "/logo-pg-food.png",
   ogImage: "/og-pg-food-4.jpg",
 

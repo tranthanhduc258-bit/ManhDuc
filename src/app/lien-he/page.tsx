@@ -44,13 +44,14 @@ export default function ContactPage() {
           </div>
           <div className="overflow-hidden rounded-3xl ring-1 ring-pg-blue/10">
             <iframe
-              title="Bản đồ PG Food – Hải Ninh, Quảng Ninh"
-              src={`https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed`}
+              title="Bản đồ văn phòng PG Food – 557 Nguyễn Văn Cừ, Hà Nội"
+              src={site.mapEmbed}
               className="h-72 w-full border-0"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
+          <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost w-full">Chỉ đường đến văn phòng (Google Maps)</a>
         </div>
         <div>
           <h2 className="title-grad mb-4 text-2xl font-extrabold">Gửi lời nhắn</h2>
