@@ -55,6 +55,7 @@ export function Footer() {
             <p className="font-extrabold uppercase tracking-wide text-white">{site.companyName}</p>
             <p className="text-white/70">{site.companyNameEn}</p>
             <p className="mt-2">{t.footer.representative}: {site.representative}</p>
+            <p className="mt-1">Địa chỉ đăng ký kinh doanh: {site.address}</p>
             <p className="mt-1">Địa chỉ văn phòng: {site.office}</p>
             <p className="mt-1">
               Điện thoại / Zalo:{" "}
