@@ -48,7 +48,8 @@ export default function ContactPage() {
               src={site.mapEmbed}
               className="h-72 w-full border-0"
               loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
             />
           </div>
           <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost w-full">Chỉ đường đến văn phòng (Google Maps)</a>
