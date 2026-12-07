@@ -75,7 +75,7 @@ export default function AboutPage() {
               ["Mã số doanh nghiệp", site.taxCode],
               ["Người đại diện", site.representative],
               ["Địa chỉ đăng ký kinh doanh", site.address],
-              ["Văn phòng Hà Nội", site.office],
+              ["Địa chỉ văn phòng", site.office],
               ["Hotline / Zalo", site.hotline],
               ["Email", site.email],
             ].map(([k, v]) => (

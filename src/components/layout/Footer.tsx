@@ -10,8 +10,8 @@ import { navItems } from "./nav";
 /** Chân trang: 4 cột liên hệ, logo khung tròn, nền trời nhạt, dải thông tin công ty */
 export function Footer() {
   const cols = [
-    { Icon: PinIcon, title: "Địa chỉ ĐKKD", body: site.address },
-    { Icon: PinIcon, title: "Văn phòng Hà Nội", body: site.office },
+    { Icon: PinIcon, title: "Địa chỉ đăng ký kinh doanh", body: site.address },
+    { Icon: PinIcon, title: "Địa chỉ văn phòng", body: site.office },
     { Icon: PhoneIcon, title: "Hotline / Zalo", body: site.hotline, href: `tel:${site.hotlineRaw}` },
     { Icon: MailIcon, title: "Email", body: site.email, href: `mailto:${site.email}` },
     { Icon: ShieldIcon, title: t.footer.taxCode, body: site.taxCode },
