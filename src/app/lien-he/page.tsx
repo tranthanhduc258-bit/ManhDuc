@@ -15,7 +15,8 @@ export default function ContactPage() {
   const info = [
     { Icon: PhoneIcon, label: "Hotline / Zalo", value: site.hotline, href: `tel:${site.hotlineRaw}` },
     { Icon: MailIcon, label: "Email", value: site.email, href: `mailto:${site.email}` },
-    { Icon: PinIcon, label: "Địa chỉ", value: site.address },
+    { Icon: PinIcon, label: "Địa chỉ đăng ký kinh doanh", value: site.address },
+    { Icon: PinIcon, label: "Văn phòng Hà Nội", value: site.office },
   ];
   return (
     <>

@@ -9,6 +9,8 @@ export const site = {
   slogan: "Plan Growth",
   taxCode: "5702102594",
   address: "Thôn 2, Xã Hải Ninh, Thành phố Quảng Ninh, Việt Nam",
+  /** Văn phòng giao dịch */
+  office: "Số 557 phố Nguyễn Văn Cừ, Phường Bồ Đề, Thành phố Hà Nội",
   hotline: "0856 791 816",
   hotlineRaw: "0856791816",
   zaloUrl: "https://zalo.me/0856791816",

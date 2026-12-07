@@ -10,7 +10,8 @@ import { navItems } from "./nav";
 /** Chân trang: 4 cột liên hệ, logo khung tròn, nền trời nhạt, dải thông tin công ty */
 export function Footer() {
   const cols = [
-    { Icon: PinIcon, title: "Địa chỉ", body: site.address },
+    { Icon: PinIcon, title: "Địa chỉ ĐKKD", body: site.address },
+    { Icon: PinIcon, title: "Văn phòng Hà Nội", body: site.office },
     { Icon: PhoneIcon, title: "Hotline / Zalo", body: site.hotline, href: `tel:${site.hotlineRaw}` },
     { Icon: MailIcon, title: "Email", body: site.email, href: `mailto:${site.email}` },
     { Icon: ShieldIcon, title: t.footer.taxCode, body: site.taxCode },
@@ -19,7 +20,7 @@ export function Footer() {
     <footer className="relative mt-10 isolate overflow-hidden">
       <div aria-hidden className="absolute inset-0 -z-20 bg-gradient-to-b from-white via-[#e6f3fd] to-[#cfe8fb]" />
       <div className="mx-auto max-w-6xl px-4 pt-14">
-        <ul className="grid grid-cols-2 gap-6 text-center md:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-6 text-center md:grid-cols-5">
           {cols.map(({ Icon, title, body, href }) => (
             <li key={title} className="flex flex-col items-center">
               <span className="grid h-12 w-12 place-items-center rounded-full bg-white text-[var(--color-sky-deep)] shadow-md ring-4 ring-[var(--color-sky)]">

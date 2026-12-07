@@ -74,11 +74,12 @@ export default function AboutPage() {
               ["Tên tiếng Anh", site.companyNameEn],
               ["Mã số doanh nghiệp", site.taxCode],
               ["Người đại diện", site.representative],
-              ["Địa chỉ", site.address],
+              ["Địa chỉ đăng ký kinh doanh", site.address],
+              ["Văn phòng Hà Nội", site.office],
               ["Hotline / Zalo", site.hotline],
               ["Email", site.email],
             ].map(([k, v]) => (
-              <div key={k} className="grid grid-cols-[140px_1fr] gap-3 border-b border-pg-blue/10 pb-3">
+              <div key={k} className="grid grid-cols-[150px_1fr] gap-3 border-b md:grid-cols-[230px_1fr] border-pg-blue/10 pb-3">
                 <dt className="text-ink/75">{k}</dt><dd className="break-words font-semibold text-pg-blue">{v}</dd>
               </div>
             ))}
