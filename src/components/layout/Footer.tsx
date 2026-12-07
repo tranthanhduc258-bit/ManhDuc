@@ -55,6 +55,11 @@ export function Footer() {
             <p className="font-extrabold uppercase tracking-wide text-white">{site.companyName}</p>
             <p className="text-white/70">{site.companyNameEn}</p>
             <p className="mt-2">{t.footer.representative}: {site.representative}</p>
+            <p className="mt-1">Địa chỉ văn phòng: {site.office}</p>
+            <p className="mt-1">
+              Điện thoại / Zalo:{" "}
+              <a href={`tel:${site.hotlineRaw}`} className="font-bold text-white hover:text-pg-gold">{site.hotline}</a>
+            </p>
             {site.bctNotified.enabled && (
               <a href={site.bctNotified.url || "#"} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block">
                 <Image src={site.bctNotified.image} alt="Đã thông báo Bộ Công Thương" width={150} height={57} />
