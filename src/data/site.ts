@@ -17,7 +17,7 @@ export const site = {
   /** Tìm kiếm dùng cho bản đồ Google Maps nhúng ở trang Liên hệ */
   mapQuery: "Hải Ninh, Quảng Ninh, Việt Nam",
   logo: "/logo-pg-food.png",
-  ogImage: "/og-pg-food-3.jpg",
+  ogImage: "/og-pg-food-4.jpg",
 
   /** Thông tin chuyển khoản hiển thị ở trang Đặt hàng & chính sách thanh toán */
   bank: {
