@@ -42,17 +42,25 @@ export default function ContactPage() {
               <a href={site.zaloUrl} target="_blank" rel="noopener noreferrer" className="btn neon-box-blue bg-[#0068ff] text-white"><ZaloIcon width={34} height={34} /> Chat Zalo</a>
             </div>
           </div>
-          <div className="overflow-hidden rounded-3xl ring-1 ring-pg-blue/10">
-            <iframe
-              title="Bản đồ văn phòng PG Food – 557 Nguyễn Văn Cừ, Hà Nội"
-              src={site.mapEmbed}
-              className="h-72 w-full border-0"
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            />
-          </div>
-          <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost w-full">Chỉ đường đến văn phòng (Google Maps)</a>
+          {/* Thẻ bản đồ: không nhúng khung Google Maps (một số phần mềm diệt virus chặn), bấm để mở Google Maps */}
+          <a
+            href={site.mapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative block overflow-hidden rounded-3xl bg-[linear-gradient(135deg,#e3f1fc,#f4fbef)] p-6 ring-1 ring-pg-blue/10 transition hover:-translate-y-1 hover:shadow-[0_18px_40px_-24px_rgba(30,58,120,.6)]"
+          >
+            <div aria-hidden className="absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(30,58,120,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(30,58,120,.08)_1px,transparent_1px)] [background-size:28px_28px]" />
+            <div className="relative flex items-start gap-4">
+              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-pg-red text-white shadow-[0_0_0_6px_rgba(215,25,32,.15)] transition-transform group-hover:-translate-y-1">
+                <PinIcon width={26} height={26} />
+              </span>
+              <div>
+                <p className="text-sm font-bold uppercase tracking-wide text-pg-blue/70">Văn phòng Hà Nội</p>
+                <p className="mt-1 text-lg font-extrabold text-pg-blue">{site.office}</p>
+                <span className="mt-3 inline-flex items-center gap-1 font-bold text-pg-red">Xem bản đồ &amp; chỉ đường →</span>
+              </div>
+            </div>
+          </a>
         </div>
         <div>
           <h2 className="title-grad mb-4 text-2xl font-extrabold">Gửi lời nhắn</h2>
