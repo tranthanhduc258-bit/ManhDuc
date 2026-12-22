@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ShieldIcon, SparkIcon, UsersIcon } from "@/components/Icons";
+import { HandshakeIcon, HeartIcon, ShieldIcon } from "@/components/Icons";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { Slogan } from "@/components/ui/Slogan";
@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMeta({
   path: "/gioi-thieu",
 });
 
-const valueIcons = [ShieldIcon, SparkIcon, UsersIcon];
+const valueIcons = [ShieldIcon, HeartIcon, HandshakeIcon];
 
 export default function AboutPage() {
   return (
@@ -50,13 +50,13 @@ export default function AboutPage() {
       </section>
 
       <section className="mx-auto mt-14 max-w-6xl px-4">
-        <h2 className="title-grad text-2xl font-extrabold md:text-3xl">Giá trị cốt lõi</h2>
+        <h2 className="title-grad text-2xl font-extrabold md:text-3xl uppercase">Giá trị cốt lõi</h2>
         <ul className="mt-5 grid gap-4 sm:grid-cols-3">
           {about.values.map((v, i) => {
             const Icon = valueIcons[i % valueIcons.length];
             return (
               <li key={v.title} className="rounded-3xl bg-cream p-5">
-                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-pg-gold/20 text-pg-blue"><Icon width={22} height={22} /></span>
+                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-pg-gold/20 text-pg-red"><Icon width={22} height={22} /></span>
                 <h3 className="mt-3 text-lg font-extrabold">{v.title}</h3>
                 <p className="mt-1 text-[15px] text-ink/75">{v.text}</p>
               </li>
@@ -67,7 +67,7 @@ export default function AboutPage() {
 
       <section className="mx-auto mt-14 max-w-3xl px-4">
         <div>
-          <h2 className="title-grad text-2xl font-extrabold md:text-3xl">Thông tin doanh nghiệp</h2>
+          <h2 className="title-grad text-2xl font-extrabold md:text-3xl uppercase">Thông tin doanh nghiệp</h2>
           <dl className="mt-5 space-y-3 text-[15px]">
             {[
               ["Tên công ty", site.companyName],
