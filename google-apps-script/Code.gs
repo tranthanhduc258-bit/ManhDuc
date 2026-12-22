@@ -78,6 +78,8 @@ function doPost(e) {
   try {
     var body = JSON.parse(e.postData.contents);
     if (SECRET && body.secret !== SECRET) return json({ ok: false, error: 'Sai mật khẩu (secret)' });
+    // Trang CRM trên website đọc danh sách khách hàng
+    if (body.action === 'list') return json({ ok: true, orders: readRows(SHEETS.order), dealers: readRows(SHEETS.dealer) });
     var cfg = SHEETS[body.type];
     if (!cfg) return json({ ok: false, error: 'Loại dữ liệu không hợp lệ' });
     var d = body.data || {};
@@ -124,6 +126,12 @@ function getSheet(cfg) {
     sheet.setFrozenRows(1);
   }
   return sheet;
+}
+
+function readRows(cfg) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(cfg.name);
+  if (!sheet || sheet.getLastRow() < 2) return [];
+  return sheet.getRange(2, 1, sheet.getLastRow() - 1, cfg.headers.length).getDisplayValues();
 }
 
 function json(obj) {

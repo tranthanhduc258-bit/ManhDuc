@@ -48,6 +48,11 @@ Vào trang **Liên hệ mua hàng** trên web → tích 1 sản phẩm → đi�
 Trong vòng vài giây: có mail báo đơn + dòng mới trong tab **Đơn hàng**.
 Cột **Trạng thái** để nhân viên tự cập nhật: Mới → Đã gọi → Đã chốt → Đang giao → Hoàn thành.
 
+## Trang CRM (xem danh sách khách hàng)
+- Biểu tượng ổ khóa ở chân trang → `/crm`. Đăng nhập bằng biến môi trường `CRM_USER` / `CRM_PASS` trên Vercel (đổi mật khẩu: sửa biến rồi Redeploy).
+- Dữ liệu đọc trực tiếp từ tab "Đơn hàng" và "Đại lý" của Sheet; có tìm kiếm và tải file CSV.
+- Khi cập nhật `Code.gs`: Deploy → Manage deployments → bút chì → Version: **New version** → Deploy (giữ nguyên URL).
+
 ## Tùy chọn thêm: báo qua Telegram
 
 Tạo bot với **@BotFather** (`/newbot`) → lấy token; nhắn bot 1 tin; mở `https://api.telegram.org/bot<TOKEN>/getUpdates` để lấy `chat.id`. Thêm biến `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` trên Vercel → Redeploy.
