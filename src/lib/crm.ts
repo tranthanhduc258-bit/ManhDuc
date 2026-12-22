@@ -54,7 +54,7 @@ export async function fetchCustomers(): Promise<{ list: Customer[]; error?: stri
       signal: AbortSignal.timeout(20000),
     });
     const j = JSON.parse(await res.text()) as { ok?: boolean; orders?: string[][]; dealers?: string[][]; error?: string };
-    if (!j.ok || !j.orders) return { list: [], error: j.error || "Apps Script chưa có chức năng đọc dữ liệu (cần cập nhật Code.gs)." };
+    if (!j.ok || !j.orders) return { list: [], error: `Apps Script chưa có chức năng đọc dữ liệu – cần cập nhật Code.gs và Deploy bản mới${j.error ? ` (${j.error})` : ""}.` };
     const orders = j.orders.map((r): Customer => ({
       kind: "Mua hàng", code: r[0], time: r[1], name: r[2], phone: r[3], province: r[4],
       address: r[5], detail: r[6], note: r[9], status: r[10],
