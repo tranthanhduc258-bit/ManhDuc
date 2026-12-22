@@ -8,7 +8,8 @@ import { ProductTabs } from "@/components/product/ProductTabs";
 import { CheckIcon, ChevronIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Price } from "@/components/ui/Price";
-import { defaultProductInfo, getProduct, products } from "@/data/products";
+import { defaultProductInfo, products } from "@/data/products";
+import { findProduct, getCatalog } from "@/lib/catalog";
 import { categories } from "@/data/categories";
 import { pageMeta, productLd } from "@/lib/seo";
 import { t } from "@/i18n";
@@ -18,10 +19,10 @@ type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const p = getProduct((await params).slug);
+  const p = await findProduct((await params).slug);
   if (!p) return {};
   return pageMeta({
     title: p.name,
@@ -32,10 +33,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProductDetail({ params }: Props) {
-  const p = getProduct((await params).slug);
+  const p = await findProduct((await params).slug);
   if (!p) notFound();
   const cat = categories.find((c) => c.slug === p.category);
-  const related = products.filter((x) => x.slug !== p.slug && x.status === "available").slice(0, 3);
+  const related = (await getCatalog()).filter((x) => x.slug !== p.slug && x.status === "available").slice(0, 3);
 
   return (
     <div className="bg-[linear-gradient(180deg,var(--color-cream)_0,var(--color-milk)_420px)]">

@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
 import { articles } from "@/data/articles";
 import { policies } from "@/data/policies";
-import { products } from "@/data/products";
+import { getCatalog } from "@/lib/catalog";
 import { siteUrl } from "@/data/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const products = await getCatalog();
   const now = new Date();
   const staticPages = ["", "/gioi-thieu", "/san-pham", "/dai-ly", "/kien-thuc", "/mua-hang", "/lien-he", "/chinh-sach"];
   return [

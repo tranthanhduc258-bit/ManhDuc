@@ -3,13 +3,13 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { categories } from "@/data/categories";
-import { products } from "@/data/products";
+import type { Product } from "@/data/products";
 import { ProductCard } from "./ProductCard";
 import { SparkIcon } from "@/components/Icons";
 import { site } from "@/data/site";
 import { t } from "@/i18n";
 
-export function ProductGrid() {
+export function ProductGrid({ products }: { products: Product[] }) {
   const [cat, setCat] = useState<string>("all");
   // ?nganh=slug → mở sẵn ngành hàng (từ trang chủ)
   useEffect(() => {

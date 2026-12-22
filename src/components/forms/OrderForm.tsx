@@ -7,16 +7,16 @@ import { AnimatePresence, m } from "framer-motion";
 import { CheckIcon } from "@/components/Icons";
 import { Price } from "@/components/ui/Price";
 import { QtyInput } from "@/components/ui/QtyInput";
-import { products } from "@/data/products";
+import type { Product } from "@/data/products";
 import { provinces } from "@/data/provinces";
 import { formatVnd } from "@/lib/format";
 import { t } from "@/i18n";
 import { Consent, Field, FormMessage, FormToast, Honeypot, formToObject, reportMissing, useSubmit, validate } from "./FormKit";
 
-const available = products.filter((p) => p.status === "available");
 
 /** Form "Liên hệ mua hàng": tích chọn sản phẩm + để lại thông tin. Không thanh toán trên web. */
-export function OrderForm() {
+export function OrderForm({ products }: { products: Product[] }) {
+  const available = products.filter((p) => p.status === "available");
   const params = useSearchParams();
   const router = useRouter();
   const { submit, sending, errors, setErrors, message, clearError } = useSubmit("/api/order");

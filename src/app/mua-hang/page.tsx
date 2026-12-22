@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { OrderForm } from "@/components/forms/OrderForm";
+import { getCatalog } from "@/lib/catalog";
 import { PageHero } from "@/components/ui/PageHero";
 import { pageMeta } from "@/lib/seo";
 import { t } from "@/i18n";
@@ -11,13 +12,14 @@ export const metadata: Metadata = pageMeta({
   path: "/mua-hang",
 });
 
-export default function OrderPage() {
+export default async function OrderPage() {
+  const products = await getCatalog();
   return (
     <>
       <PageHero title={t.order.title} intro={t.order.intro} crumbs={[{ label: t.order.title }]} accent="red" />
       <section className="mx-auto max-w-6xl px-4 pt-4">
         <Suspense fallback={<div className="h-96 animate-pulse rounded-3xl bg-cream" />}>
-          <OrderForm />
+          <OrderForm products={products} />
         </Suspense>
       </section>
     </>

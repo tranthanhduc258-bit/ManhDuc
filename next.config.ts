@@ -3,7 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
+    // Ảnh sản phẩm tải lên từ trang quản trị (Vercel Blob)
+    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
   },
+  experimental: { serverActions: { bodySizeLimit: "4mb" } },
   poweredByHeader: false,
   async redirects() {
     return [

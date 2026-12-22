@@ -1,4 +1,4 @@
-import { getProduct } from "@/data/products";
+import { findProduct } from "@/lib/catalog";
 import { makeCode, vnNow } from "@/lib/codes";
 import { notifyAll, orderMessage } from "@/lib/notify";
 import { getDestination } from "@/lib/orderDestination";
@@ -29,7 +29,7 @@ export async function POST(req: Request) {
   const rawItems = Array.isArray(body.items) ? body.items.slice(0, 50) : [];
   const items: OrderItem[] = [];
   for (const it of rawItems as { slug?: unknown; qty?: unknown; pack?: unknown }[]) {
-    const p = getProduct(String(it?.slug ?? ""));
+    const p = await findProduct(String(it?.slug ?? ""));
     const qty = Math.floor(Number(it?.qty));
     if (!p || p.status !== "available" || !Number.isFinite(qty) || qty < 1 || qty > 999) continue;
     // Sản phẩm có nhiều quy cách → ghi rõ quy cách khách chọn

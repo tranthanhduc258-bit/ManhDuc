@@ -16,6 +16,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
           sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 360px"
           className="product-img object-contain p-3"
           priority={priority}
+          unoptimized={product.images[0]?.startsWith("blob:")}
         />
         <span className="badge-glow absolute left-3 top-3 rounded-full bg-pg-green px-3 py-1 text-xs font-bold text-white">{product.highlights[0]}</span>
       </Link>

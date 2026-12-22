@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/PageHero";
 import { ProductGrid } from "@/components/product/ProductGrid";
+import { getCatalog } from "@/lib/catalog";
 import { BottleIcon, HomeIcon, StoreIcon } from "@/components/Icons";
 import { pageMeta } from "@/lib/seo";
 import { t } from "@/i18n";
@@ -13,7 +14,8 @@ export const metadata: Metadata = pageMeta({
 
 const sizeIcons = { bottle: BottleIcon, home: HomeIcon, store: StoreIcon } as const;
 
-export default function ProductsPage() {
+export default async function ProductsPage() {
+  const products = await getCatalog();
   const intro = (
     <>
       <span className="block">{t.products.intro}</span>
@@ -36,7 +38,7 @@ export default function ProductsPage() {
     <>
       <PageHero title={t.products.title} intro={intro} crumbs={[{ label: t.products.title }]} accent="red" />
       <section className="mx-auto max-w-6xl px-4 pt-6">
-        <ProductGrid />
+        <ProductGrid products={products} />
       </section>
     </>
   );

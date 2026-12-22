@@ -30,16 +30,16 @@ export default function CustomerTable({ list }: { list: Customer[] }) {
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm tên, SĐT, tỉnh, địa chỉ…" className="field max-w-xs" />
-        <select value={kind} onChange={(e) => setKind(e.target.value)} className="field w-auto">
+        <div className="w-full max-w-xs"><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm tên, SĐT, tỉnh, địa chỉ…" className="field" /></div>
+        <div className="w-40"><select value={kind} onChange={(e) => setKind(e.target.value)} className="field">
           <option value="">Tất cả</option><option>Mua hàng</option><option>Đại lý</option>
-        </select>
+        </select></div>
         <span className="text-sm text-slate-500">{rows.length} khách hàng</span>
         <button onClick={download} className="btn btn-gold ml-auto text-sm">Tải file Excel (CSV)</button>
       </div>
-      <div className="overflow-x-auto rounded-2xl bg-white shadow ring-1 ring-pg-navy/10">
+      <div className="overflow-x-auto rounded-2xl bg-white shadow ring-1 ring-pg-blue/10">
         <table className="min-w-[1000px] w-full text-left text-sm">
-          <thead className="bg-pg-navy text-white">
+          <thead className="bg-pg-blue text-white">
             <tr>{cols.map((c) => <th key={c[0]} className="px-3 py-2 font-semibold">{c[1]}</th>)}</tr>
           </thead>
           <tbody>
@@ -47,7 +47,7 @@ export default function CustomerTable({ list }: { list: Customer[] }) {
               <tr key={r.kind + r.code + r.time} className="border-t border-slate-100 align-top odd:bg-slate-50/60">
                 {cols.map((c) => (
                   <td key={c[0]} className="whitespace-pre-line px-3 py-2">
-                    {c[0] === "phone" ? <a href={`tel:${r.phone}`} className="font-semibold text-pg-navy underline">{r.phone}</a> : r[c[0]]}
+                    {c[0] === "phone" ? <a href={`tel:${r.phone}`} className="font-semibold text-pg-blue underline">{r.phone}</a> : r[c[0]]}
                   </td>
                 ))}
               </tr>
