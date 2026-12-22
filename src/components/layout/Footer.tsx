@@ -80,7 +80,7 @@ export function Footer() {
         </div>
         <div className="relative border-t border-white/10 px-12 py-3 text-center text-xs text-white/60">
           © {new Date().getFullYear()} {t.footer.rights} {site.companyName}
-          <Link href="/crm" aria-label="Quản trị CRM" title="Quản trị CRM" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-white/50 transition hover:bg-white/10 hover:text-white">
+          <Link href="/crm" aria-label="Quản trị CRM" title="Quản trị CRM" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-white/80 transition hover:bg-white/10 hover:text-white">
             <LockIcon width={16} height={16} />
           </Link>
         </div>
